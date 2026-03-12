@@ -1,0 +1,425 @@
+---
+title: 'Customizing Display Settings'
+description: 'How to customize colors, durations, animations, ticker content, and visual elements in PromoMaster Pro'
+---
+
+Personalize the look and feel of your digital signage displays with PromoMaster Pro's customization options.
+
+## Display Duration Settings
+
+Control how long each item appears on screen before transitioning to the next.
+
+### Setting Global Duration
+
+<Steps>
+  <Step title="Open Dashboard">
+    Navigate to **Panel de Control** from the left sidebar.
+  </Step>
+  
+  <Step title="Locate Duration Control">
+    Find the **Segundos** (seconds) input in the top-right corner of the screen. It appears as a white card with a clock icon.
+  </Step>
+  
+  <Step title="Adjust Value">
+    Click the input field and enter your desired duration in seconds.
+    
+    **Minimum:** 1 second (enforced by `Math.max(1, ...)` in `Dashboard.tsx:80`)
+    
+    **Default:** 5 seconds
+    
+    **Recommended Range:** 5-10 seconds
+  </Step>
+</Steps>
+
+<Note>
+Duration changes apply to the next campaign launch. Currently playing displays maintain their original duration until restarted.
+</Note>
+
+### Duration Best Practices by Content Type
+
+| Content Type | Recommended Duration | Rationale |
+|--------------|---------------------|----------|
+| Simple product with price | 5-7 seconds | Enough time to read name, price, and location |
+| Product with slogan | 7-10 seconds | Additional time for marketing message |
+| Promotional offers | 8-12 seconds | Viewers need time to process deal details |
+| Text announcements (short) | 5-6 seconds | Brief messages like hours or alerts |
+| Text announcements (long) | 8-15 seconds | Paragraphs or detailed information |
+| Image-heavy products | 6-8 seconds | Time to appreciate visual details |
+
+<Tip>
+Test your campaign with real customers. If people frequently stop mid-walk to read, your duration might be too short.
+</Tip>
+
+## Product Color Customization
+
+Each product has a `primaryColor` field that controls its display theme.
+
+### Setting Product Theme Colors
+
+<Steps>
+  <Step title="Edit Product">
+    In **Gestión Total** > **Productos**, create a new product or click the edit (pencil) icon on an existing one.
+  </Step>
+  
+  <Step title="Set Primary Color">
+    The `primaryColor` field in the form accepts hex color codes (e.g., `#4f46e5`).
+    
+    **Default:** `#4f46e5` (indigo) as defined in `Management.tsx:33`
+  </Step>
+</Steps>
+
+### Where Primary Color Appears
+
+When a product displays in `AdDisplay.tsx:23`, the `primaryColor` affects:
+
+1. **Background Glow Effects** (`AdDisplay.tsx:108-110`)
+   - Large blurred orbs in the background
+   - Creates ambient atmospheric lighting
+
+2. **Promotion Badge** (`AdDisplay.tsx:159`)
+   - Background color of "¡OFERTA DEL DÍA!" labels
+   - Makes promotional items stand out
+
+3. **Store Badge** (`AdDisplay.tsx:176-178`)
+   - Background tint for the store name badge
+   - Text color for the lightning bolt icon and name
+
+4. **Slogan Text** (`AdDisplay.tsx:187`)
+   - Color of the product slogan quote
+
+5. **Price Dollar Sign** (`AdDisplay.tsx:201`)
+   - Accent color for the $ symbol
+
+6. **Location Card Arrow** (`AdDisplay.tsx:217`)
+   - Background of the chevron button
+
+7. **Progress Bar** (`AdDisplay.tsx:101`)
+   - Top progress indicator color
+
+8. **Ticker Messages** (`AdDisplay.tsx:233`)
+   - Alternating ticker text colors
+
+9. **Slide Indicators** (`AdDisplay.tsx:250`)
+   - Active dot at bottom of screen
+
+### Recommended Color Schemes by Category
+
+```
+// Fresh Produce
+#10b981  // Fresh green
+#22c55e  // Vibrant green
+#84cc16  // Lime green
+
+// Meat & Protein  
+#dc2626  // Bold red
+#b91c1c  // Deep red
+#7f1d1d  // Dark red
+
+// Seafood
+#06b6d4  // Ocean cyan
+#0891b2  // Deep teal
+#0e7490  // Dark teal
+
+// Bakery
+#f59e0b  // Golden amber
+#d97706  // Warm orange
+#b45309  // Toast brown
+
+// Dairy
+#3b82f6  // Cool blue
+#60a5fa  // Light blue  
+#eff6ff  // Pale blue
+
+// Premium/Luxury Items
+#7c3aed  // Royal purple
+#a855f7  // Bright purple
+#6d28d9  // Deep purple
+
+// Deals/Promotions
+#ef4444  // Alert red
+#f97316  // Energetic orange
+#eab308  // Attention yellow
+```
+
+<Tip>
+Use color psychology: warm colors (red, orange, yellow) create urgency and appetite, while cool colors (blue, green) suggest freshness and trust.
+</Tip>
+
+## Announcement Customization
+
+Announcements offer the most extensive customization options.
+
+### Typography Settings
+
+<Steps>
+  <Step title="Open Announcement Editor">
+    Go to **Gestión Total** > **Avisos Libres**.
+  </Step>
+  
+  <Step title="Choose Font Family">
+    Select from the **Tipografía** dropdown (`Management.tsx:308`):
+    
+    - **font-bebas** (Impactante): Bebas Neue - Bold, condensed, high-impact display font. Perfect for headlines and attention-grabbing messages.
+    - **font-sans** (Limpio): Inter - Clean, modern sans-serif. Professional and highly legible for longer messages.
+    - **font-serif** (Elegante): Traditional serif font. Elegant and sophisticated, suitable for upscale branding.
+    - **font-mono** (Técnico): Monospace font. Technical appearance, good for numerical data or modern aesthetic.
+  </Step>
+  
+  <Step title="Adjust Font Size">
+    Use the **Tamaño Letra** slider to set size from 20px to 200px (`Management.tsx:317`).
+    
+    The display scales the font to 1/3 size in the preview (`Management.tsx:367`) and full size in actual display (`AdDisplay.tsx:138`).
+  </Step>
+</Steps>
+
+### Text Alignment
+
+Set alignment using the three buttons under **Alineación** (`Management.tsx:328-331`):
+
+- **Left** (AlignLeft icon): Text aligns to left edge
+- **Center** (AlignCenter icon): Centered text - best for most announcements
+- **Right** (AlignRight icon): Right-aligned text
+
+<Note>
+Alignment is controlled via the `textAlign` property which applies the CSS `text-align` style directly.
+</Note>
+
+### Color Customization
+
+#### Background Color (`backgroundColor`)
+
+Controls the full-screen background color of the announcement slide.
+
+**Color picker location:** `Management.tsx:336`
+
+**Popular choices:**
+- `#1e293b` (slate-dark): Professional, default
+- `#000000` (black): High contrast, dramatic
+- `#dc2626` (red): Urgent, attention-grabbing
+- `#2563eb` (blue): Trustworthy, corporate
+- `#059669` (green): Positive, eco-friendly
+- `#7c3aed` (purple): Premium, creative
+
+#### Text Color (`textColor`)
+
+Controls the color of the message text.
+
+**Color picker location:** `Management.tsx:340`
+
+**Popular choices:**
+- `#ffffff` (white): Maximum contrast on dark backgrounds, default
+- `#000000` (black): For light backgrounds
+- `#fbbf24` (yellow): High visibility, caution
+- `#f97316` (orange): Warm, energetic
+
+<Warning>
+Ensure sufficient contrast between background and text colors for readability. White text on dark backgrounds or black text on light backgrounds work best.
+</Warning>
+
+### Animation Effects
+
+The `hasAnimation` field (defined in `types.ts:36`) controls visual effects.
+
+**Current implementation:**
+- When enabled, adds a subtle shine effect overlay (`AdDisplay.tsx:128`)
+- Creates a gentle animated shimmer across the announcement
+- Set to `true` by default (`Management.tsx:44`)
+
+<Note>
+Currently, the animation toggle is not exposed in the UI. To disable animations, developers can modify `INITIAL_ANN_STATE` in `Management.tsx:44` or add a checkbox in the form.
+</Note>
+
+### Real-Time Preview
+
+As you customize announcements, the preview panel updates live (`Management.tsx:360-375`):
+
+- Shows a scaled version (1/3 size) of the final display
+- Displays background color, text color, font, size, and alignment
+- Includes the shine animation effect if enabled
+- Labeled "Vista Previa Real-Time" for clarity
+
+## Ticker Customization
+
+The scrolling ticker at the bottom of the display shows contextual messages.
+
+### Ticker Content by Item Type
+
+#### Product Ticker Messages (`AdDisplay.tsx:34-49`)
+
+For products, the ticker displays:
+1. Product name in uppercase
+2. "CALIDAD GARANTIZADA" (Quality Guaranteed)
+3. "DISPONIBLE AHORA" (Available Now)
+4. Store name in uppercase
+
+**Additional messages for promotions:**
+- "¡OFERTA LIMITADA!" (Limited Offer!)
+- "MEJOR PRECIO: $[price]" (Best Price: $[price])
+
+**Category-specific messages:**
+- Meat products: "CALIDAD PREMIUM SELECCIONADA" (Premium Selected Quality)
+
+#### Announcement Ticker Messages (`AdDisplay.tsx:51-56`)
+
+For announcements:
+1. Announcement title in uppercase
+2. "AVISO IMPORTANTE" (Important Notice)
+3. Store name in uppercase  
+4. "¡GRACIAS POR SU VISITA!" (Thanks for Visiting!)
+
+### Ticker Styling
+
+The ticker is styled in `AdDisplay.tsx:228-241`:
+
+- **Background:** `bg-black/40` with backdrop blur
+- **Text:** Bebas Neue font, 3xl-4xl size, wide letter-spacing
+- **Animation:** Continuous 35-second marquee scroll
+- **Colors:** Alternates between white/90% opacity and the item's theme color
+- **Separator:** Small white dots between messages
+- **Repetition:** Messages repeat 6 times for continuous scrolling
+
+<Tip>
+The ticker enhances the professional feel of your displays. Keep product names and announcement titles concise for better ticker readability.
+</Tip>
+
+## Visual Effects and Animations
+
+### Transition Animations
+
+Between slides, PromoMaster Pro uses smooth transitions (`AdDisplay.tsx:62-67`):
+
+1. **Fade out** current content (500ms)
+2. **Switch** to next item
+3. **Reset** progress bar
+4. **Fade in** new content
+
+### Product Display Effects
+
+- **Image Zoom** (`AdDisplay.tsx:156`): Subtle 15-second breathing animation that scales from 100% to 108%
+- **Background Blur** (`AdDisplay.tsx:154`): Large 120px blur creates ambient glow
+- **Shine Effect** (`AdDisplay.tsx:155`): Glossy overlay on product images
+- **Shadow Effects**: Multiple drop shadows for depth
+
+### Announcement Effects
+
+- **Shine Effect** (`AdDisplay.tsx:128`): Animated light sweep when `hasAnimation` is true
+- **Backdrop Blur** (`AdDisplay.tsx:126`): Semi-transparent backgrounds with blur
+- **Bounce Animation** (`AdDisplay.tsx:131`): Megaphone icon bounces gently
+
+### Progress Indicators
+
+<Steps>
+  <Step title="Top Progress Bar">
+    A thin bar at the very top fills gradually based on the duration timer (`AdDisplay.tsx:98-104`).
+    
+    Color matches the item's theme color (product `primaryColor` or announcement `backgroundColor`).
+  </Step>
+  
+  <Step title="Bottom Slide Dots">
+    Clickable dots below the ticker show total items and current position (`AdDisplay.tsx:244-260`).
+    
+    - Active dot: 12px wide, themed color
+    - Inactive dots: 2px wide, white/10% opacity
+    - Click any dot to jump to that slide
+  </Step>
+</Steps>
+
+## Display Layout Customization
+
+### Product Layout Structure
+
+Products use a two-column layout (`AdDisplay.tsx:150-223`):
+
+**Left Column:**
+- Large product image (32rem × 32rem on xl screens)
+- Rounded corners (3.5rem border-radius)
+- Border and ring effects
+- Promotion badge (if applicable)
+- Premium badge
+
+**Right Column:**
+- Store badge at top
+- Product name (massive Bebas Neue font)
+- Slogan (if present)
+- Price display (12rem font size on xl)
+- Location card with store address
+
+### Announcement Layout Structure
+
+Announcements are full-screen centered (`AdDisplay.tsx:125-147`):
+
+- Store name badge at top
+- Centered message text in custom font/size/color
+- Background fills entire viewport
+- Optional shine animation overlay
+
+## Responsive Design Considerations
+
+<Note>
+PromoMaster Pro is optimized for large displays (TV screens, monitors), but includes responsive breakpoints:
+
+- **Mobile (default):** Smaller fonts, stacked layouts
+- **md (768px+):** Medium-sized text and images
+- **lg (1024px+):** Two-column product layout
+- **xl (1280px+):** Maximum size fonts and images for large displays
+</Note>
+
+## Advanced Customization for Developers
+
+### Modifying Color Schemes
+
+Edit theme colors throughout the codebase:
+
+- **Default product color:** `Management.tsx:33` - `primaryColor: '#4f46e5'`
+- **Default announcement background:** `Management.tsx:41` - `backgroundColor: '#1e293b'`
+- **Default announcement text:** `Management.tsx:42` - `textColor: '#ffffff'`
+
+### Adding New Font Options
+
+To add fonts:
+
+1. Update `FontType` in `types.ts:4`
+2. Add option to dropdown in `Management.tsx:308`
+3. Include font CSS in your styling
+4. Apply font class in `AdDisplay.tsx:136`
+
+### Customizing Ticker Messages
+
+Modify ticker logic in `AdDisplay.tsx:34-59` to:
+- Add custom messages
+- Include dynamic data (e.g., time, date)
+- Change message order or frequency
+
+### Animation Timing
+
+Adjust animation speeds:
+- **Transition fade:** `AdDisplay.tsx:67` - `setTimeout(..., 500)`
+- **Ticker scroll:** `AdDisplay.tsx:266` - `animation: marquee 35s`
+- **Image zoom:** `AdDisplay.tsx:264` - `animation: softZoom 15s`
+- **Progress update:** `AdDisplay.tsx:78` - `interval = 100` (milliseconds)
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Consistent Branding" icon="palette">
+    Use a cohesive color palette across all products in the same category. Consistency builds brand recognition.
+  </Card>
+  
+  <Card title="Readability First" icon="eye">
+    Always prioritize contrast and legibility over aesthetics. Test displays from actual viewing distances.
+  </Card>
+  
+  <Card title="Duration Testing" icon="clock">
+    Time yourself reading each slide aloud twice. If you can't finish comfortably, increase the duration.
+  </Card>
+  
+  <Card title="Animation Balance" icon="sparkles">
+    Subtle animations are professional. Excessive movement can be distracting or cause eye fatigue.
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<Card title="Best Practices Guide" icon="lightbulb" href="/guides/best-practices">
+  Learn tips for creating effective, engaging digital signage campaigns
+</Card>

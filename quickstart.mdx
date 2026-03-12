@@ -1,80 +1,197 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: 'Quickstart Guide'
+description: 'Get up and running with PromoMaster Pro in minutes. Create your first digital signage campaign and display it on screens.'
 ---
 
-## Get started in three steps
+## Welcome to PromoMaster Pro
 
-Get your documentation site running locally and make your first customization.
-
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+PromoMaster Pro is a powerful digital signage solution that transforms any screen into a professional marketing tool. This guide will walk you through creating and displaying your first campaign in just a few minutes.
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+PromoMaster Pro saves all your data automatically to your browser's local storage, so you won't lose any work when you refresh the page.
 </Note>
+
+## What You'll Accomplish
+
+By the end of this quickstart, you'll have:
+- Created a store location
+- Added products to your catalog
+- Built a custom playlist
+- Launched your first digital signage display
+
+<Steps>
+
+<Step title="Access the Application">
+Open PromoMaster Pro in your web browser. You'll see the main navigation sidebar with two options:
+- **Panel de Control** (Dashboard) - For creating and launching campaigns
+- **Gestión Total** (Management) - For managing stores, products, and announcements
+
+The application comes pre-configured with a default store called "Sucursal Central" to help you get started quickly.
+</Step>
+
+<Step title="Create Your First Product">
+Let's add a product to your catalog:
+
+1. Click **Gestión Total** in the sidebar
+2. Navigate to the **Productos** tab (Products)
+3. Fill in the product form on the left:
+   - **Identificación**: Enter your product name (e.g., "Premium Ribeye Steak")
+   - **Precio**: Set the price
+   - **Unidad**: Choose the unit type (unidad, kg, g, litro, pack)
+   - **Imagen del Producto**: Choose how to add an image:
+     - **URL**: Paste an image URL
+     - **Subir**: Upload from your computer
+     - **AI**: Generate a professional product photo using Google Gemini
+
+<Note>
+The AI image generation uses Google Gemini 2.5 Flash Image model to create professional studio photography. You'll need a valid API key configured.
+</Note>
+
+4. Optionally click the sparkle icon next to **Slogan Publicitario** to generate an AI-powered marketing slogan
+5. Check **ES UNA OFERTA** to mark this as a promotion and select the promotion type:
+   - **Oferta Simple**: General promotion
+   - **Oferta del Día**: Daily special
+   - **Oferta Semanal**: Weekly offer
+
+6. Click **Crear Producto** to save
+
+Your product now appears in the catalog on the right side.
+</Step>
+
+<Step title="Create Custom Announcements (Optional)">
+Announcements display informational messages like store hours or legal notices:
+
+1. In **Gestión Total**, switch to the **Avisos Libres** tab
+2. Fill in the announcement form:
+   - **Título Interno**: Internal reference name
+   - **Mensaje Publicitario**: The message to display
+   - **Tipografía**: Choose font style (Impactante, Limpio, Elegante, Técnico)
+   - **Tamaño Letra**: Adjust font size (20-200px)
+   - **Alineación**: Set text alignment (left, center, right)
+   - **Fondo** and **Letra**: Customize background and text colors
+
+3. View the real-time preview on the right
+4. Click **Guardar Aviso** to save
+
+<Tip>
+Announcements are great for displaying store hours, legal disclaimers, or special event information between product promotions.
+</Tip>
+</Step>
+
+<Step title="Build Your Campaign Playlist">
+Now let's create a mixed media playlist:
+
+1. Click **Panel de Control** in the sidebar
+2. You'll see three tabs:
+   - **Productos**: Your product catalog
+   - **Avisos Libres**: Your announcements
+   - **Mi Secuencia**: Your playlist
+
+3. Configure your display settings in the header:
+   - **Segundos**: Set how long each item displays (default: 5 seconds)
+   - **Local**: Select which store location to display
+
+4. Browse your products and announcements, then:
+   - Click the **+** button on individual items to add them to your playlist
+   - Click **Añadir Todo a Secuencia** to add all items at once
+   - Click the **Play** icon on any item to launch it immediately
+
+5. Switch to the **Mi Secuencia** tab to manage your playlist:
+   - Use the arrow buttons to reorder items
+   - Click **X** to remove items
+   - Click **Vaciar** to clear the entire playlist
+
+<Tip>
+Mix products and announcements strategically! A good pattern is to show 3-4 products followed by an announcement.
+</Tip>
+</Step>
+
+<Step title="Launch Your Display">
+Ready to go live? Here's how:
+
+1. In the **Mi Secuencia** tab, review your playlist order
+2. Ensure your **Local** and **Segundos** settings are correct
+3. Click the **Iniciar Transmisión** button
+
+Your campaign will launch in full-screen mode with:
+- Smooth transitions between items
+- Dynamic background effects matching product colors
+- An animated ticker at the bottom showing key information
+- Progress indicators showing playlist position
+
+<Note>
+Press the red **X** button in the top-right corner to exit the display and return to the dashboard.
+</Note>
+</Step>
+
+</Steps>
+
+## Understanding the Display View
+
+When your campaign is live, PromoMaster Pro creates a premium viewing experience:
+
+### For Products
+- **Large product image** with studio-quality presentation
+- **Massive price display** using the Bebas Neue font
+- **Promotion badges** for special offers (Oferta del Día, etc.)
+- **Store location** card showing where customers can buy
+- **Dynamic colors** pulled from product theme settings
+- **Scrolling ticker** with product name, quality badges, and store info
+
+### For Announcements
+- **Full-screen message** with customizable typography
+- **Centered store branding** with megaphone icon
+- **Background color** matching your design
+- **Optional shine effect** for added visual interest
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Manage Store Locations" icon="building" href="/installation">
+    Add multiple retail locations to your network
+  </Card>
+  <Card title="AI Features" icon="sparkles">
+    Learn how to use Google Gemini to generate images and slogans
+  </Card>
+  <Card title="Display Optimization" icon="monitor">
+    Tips for setting up displays on tablets and large screens
+  </Card>
+  <Card title="Playlist Strategies" icon="list">
+    Best practices for creating engaging mixed-media campaigns
+  </Card>
+</CardGroup>
+
+## Tips for Success
+
+<Tip>
+**Pro tip**: Use the local storage feature to create different playlists for different times of day. Simply build a morning playlist, launch it, then return to the dashboard and create an afternoon playlist.
+</Tip>
+
+<Warning>
+All data is stored in your browser's local storage. Clearing your browser data will delete all stores, products, and announcements. Consider taking screenshots of your configuration for backup.
+</Warning>
+
+## Troubleshooting
+
+**Products not showing?**
+- Make sure you've created at least one product in **Gestión Total**
+- Check that you've added products to your playlist
+
+**AI features not working?**
+- Verify your Google Gemini API key is configured correctly
+- See the [Installation Guide](/installation) for API setup instructions
+
+**Display looks cut off?**
+- Ensure your screen is in landscape orientation
+- Try pressing F11 for true full-screen mode
+- Adjust your browser zoom to 100%
+
+## Ready to Customize?
+
+Now that you've created your first campaign, explore the **Gestión Total** section to:
+- Add more retail locations
+- Build a complete product catalog
+- Create seasonal announcements
+- Customize colors and branding per product
+
+Happy promoting! 🎉

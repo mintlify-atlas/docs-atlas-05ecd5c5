@@ -1,0 +1,493 @@
+---
+title: 'Installation & Setup'
+description: 'Install and configure PromoMaster Pro for your retail digital signage needs. Set up the development environment and optional AI features.'
+---
+
+## Overview
+
+PromoMaster Pro is a React 19 application built with Vite, TypeScript, and Tailwind CSS. This guide covers everything you need to get the application running on your local machine or server.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+<CardGroup cols={2}>
+  <Card title="Node.js" icon="node-js">
+    Version 18.x or higher
+  </Card>
+  <Card title="npm" icon="box">
+    Version 9.x or higher (comes with Node.js)
+  </Card>
+  <Card title="Modern Browser" icon="browser">
+    Chrome, Firefox, Safari, or Edge
+  </Card>
+  <Card title="Google Gemini API Key" icon="key">
+    Optional - for AI features
+  </Card>
+</CardGroup>
+
+<Note>
+The Google Gemini API key is only required if you want to use AI-powered image generation and slogan suggestions. The application works fully without it.
+</Note>
+
+## Installation Steps
+
+<Steps>
+
+<Step title="Clone or Download the Repository">
+Get the PromoMaster Pro source code:
+
+<CodeGroup>
+```bash Git Clone
+git clone <repository-url>
+cd promomaster-pro
+```
+
+```bash Download ZIP
+# If you downloaded a ZIP file:
+unzip promomaster-pro.zip
+cd promomaster-pro
+```
+</CodeGroup>
+</Step>
+
+<Step title="Install Dependencies">
+Install all required npm packages:
+
+```bash
+npm install
+```
+
+This installs the following key dependencies:
+- **React 19.2.3** - UI library
+- **React DOM 19.2.3** - DOM rendering
+- **@google/genai 1.35.0** - Google Gemini AI SDK
+- **lucide-react 0.562.0** - Icon library
+- **Vite 6.2.0** - Build tool and dev server
+- **TypeScript 5.8.2** - Type safety
+- **@vitejs/plugin-react 5.0.0** - React support for Vite
+
+<Note>
+The installation typically takes 1-2 minutes depending on your internet connection.
+</Note>
+</Step>
+
+<Step title="Configure Environment Variables (Optional)">
+If you want to use AI features, create a `.env` file in the project root:
+
+```bash
+touch .env
+```
+
+Add your Google Gemini API key:
+
+```env .env
+GEMINI_API_KEY=your_api_key_here
+```
+
+<Accordion title="How to get a Google Gemini API key">
+1. Visit [Google AI Studio](https://aistudio.google.com/)
+2. Sign in with your Google account
+3. Click "Get API Key" in the top navigation
+4. Create a new API key or use an existing one
+5. Copy the key and paste it into your `.env` file
+
+<Tip>
+Google offers free tier credits for Gemini API, perfect for prototyping and small-scale deployments.
+</Tip>
+</Accordion>
+
+<Warning>
+Never commit your `.env` file to version control! It's already included in `.gitignore` to prevent accidental exposure of your API key.
+</Warning>
+</Step>
+
+<Step title="Start the Development Server">
+Launch the Vite development server:
+
+```bash
+npm run dev
+```
+
+You should see output similar to:
+
+```bash
+  VITE v6.2.0  ready in 482 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: http://192.168.1.100:3000/
+```
+
+The application is now running and accessible at:
+- **Localhost**: http://localhost:3000
+- **Network**: Accessible from other devices on your network (useful for testing on tablets)
+
+<Tip>
+The server is configured to listen on `0.0.0.0`, which means you can access it from any device on your local network using the Network URL.
+</Tip>
+</Step>
+
+<Step title="Verify Installation">
+Open http://localhost:3000 in your browser. You should see:
+
+1. A dark sidebar with **PromoMaster** branding
+2. Two navigation options:
+   - **Panel de Control** (Dashboard)
+   - **Gestión Total** (Management)
+3. A default store pre-configured: "Sucursal Central"
+4. Empty product and announcement catalogs (ready for your content)
+
+If you see this interface, congratulations! PromoMaster Pro is successfully installed.
+</Step>
+
+</Steps>
+
+## Build for Production
+
+When you're ready to deploy PromoMaster Pro to a production environment:
+
+<Steps>
+
+<Step title="Create Production Build">
+```bash
+npm run build
+```
+
+This command:
+- Compiles TypeScript to JavaScript
+- Bundles all assets with Vite
+- Optimizes for production (minification, tree-shaking)
+- Outputs to the `dist/` directory
+</Step>
+
+<Step title="Preview Production Build Locally">
+Test the production build before deploying:
+
+```bash
+npm run preview
+```
+
+This serves the `dist/` folder locally so you can verify the production build works correctly.
+</Step>
+
+<Step title="Deploy to Server">
+Deploy the contents of the `dist/` folder to your web server or hosting platform:
+
+<CodeGroup>
+```bash Static Hosting (Netlify/Vercel)
+# Simply point your deployment to the dist/ folder
+# Most platforms auto-detect Vite projects
+```
+
+```bash Traditional Web Server
+# Copy dist contents to your web root
+scp -r dist/* user@yourserver.com:/var/www/html/
+```
+
+```bash Docker
+# Use nginx to serve the static files
+FROM nginx:alpine
+COPY dist/ /usr/share/nginx/html/
+EXPOSE 80
+```
+</CodeGroup>
+
+<Warning>
+Remember to configure your environment variables on your production server! Add `GEMINI_API_KEY` to your hosting platform's environment variable settings.
+</Warning>
+</Step>
+
+</Steps>
+
+## Configuration Reference
+
+### Vite Configuration
+
+PromoMaster Pro uses the following Vite configuration (`vite.config.ts`):
+
+```typescript
+import path from 'path';
+import { defineConfig, loadEnv } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig(({ mode }) => {
+    const env = loadEnv(mode, '.', '');
+    return {
+      server: {
+        port: 3000,
+        host: '0.0.0.0',
+      },
+      plugins: [react()],
+      define: {
+        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+      },
+      resolve: {
+        alias: {
+          '@': path.resolve(__dirname, '.'),
+        }
+      }
+    };
+});
+```
+
+**Key settings:**
+- **Port 3000**: Default development port
+- **Host 0.0.0.0**: Allows network access from other devices
+- **Environment variables**: Auto-loaded from `.env` and injected at build time
+
+### TypeScript Configuration
+
+The project uses TypeScript 5.8 with strict mode enabled. Types are defined in `types.ts`:
+
+```typescript
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  unit: UnitType;
+  imageUrl?: string;
+  category: string;
+  isPromotion: boolean;
+  promotionType?: PromotionType;
+  slogan?: string;
+  primaryColor?: string;
+}
+
+export interface Store {
+  id: string;
+  name: string;
+  address: string;
+  logoColor: string;
+}
+
+export interface Announcement {
+  id: string;
+  title: string;
+  message: string;
+  fontSize: number;
+  fontFamily: FontType;
+  backgroundColor: string;
+  textColor: string;
+  textAlign: 'left' | 'center' | 'right';
+  hasAnimation: boolean;
+}
+```
+
+## AI Feature Configuration
+
+### Google Gemini Integration
+
+PromoMaster Pro leverages two Gemini models:
+
+<AccordionGroup>
+  <Accordion title="Gemini 2.5 Flash Image - Product Photography">
+  Generates professional studio product photography automatically.
+  
+  **Usage**: Click the "AI" tab when adding product images, then click "Generar con IA"
+  
+  **Model**: `gemini-2.5-flash-image`
+  
+  **Output**: 1:1 aspect ratio images, base64-encoded, embedded directly in localStorage
+  
+  ```typescript
+  const response = await ai.models.generateContent({
+    model: 'gemini-2.5-flash-image',
+    contents: {
+      parts: [{ text: `A professional, high-quality commercial studio 
+      photography of ${productName}...` }]
+    },
+    config: {
+      imageConfig: { aspectRatio: "1:1" }
+    }
+  });
+  ```
+  </Accordion>
+
+  <Accordion title="Gemini 3 Flash Preview - Slogan Generation">
+  Creates short, impactful marketing slogans based on product name and description.
+  
+  **Usage**: Click the sparkle icon next to the "Slogan Publicitario" field
+  
+  **Model**: `gemini-3-flash-preview`
+  
+  **Output**: Short marketing phrase (≤5 words)
+  
+  ```typescript
+  const response = await ai.models.generateContent({
+    model: 'gemini-3-flash-preview',
+    contents: `Genera un eslogan de marketing corto (máximo 5 palabras), 
+    impactante y llamativo para un producto llamado "${productName}"...`
+  });
+  ```
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+AI features gracefully degrade when no API key is provided. Users can still manually enter image URLs and slogans.
+</Note>
+
+## Data Storage
+
+PromoMaster Pro uses **browser localStorage** for data persistence:
+
+- **Storage key**: `promomaster_data_v2`
+- **Data stored**: Stores, products, announcements, display settings
+- **Persistence**: Data survives page refreshes and browser restarts
+- **Capacity**: Limited by browser (typically 5-10MB)
+
+<Warning>
+Important limitations of localStorage:
+- Data is stored per-browser, per-device
+- Clearing browser data deletes all content
+- No synchronization between devices
+- Not suitable for multi-user scenarios
+
+For production deployments requiring multiple devices or users, consider implementing a backend API with database storage.
+</Warning>
+
+## Hardware Recommendations
+
+### Display Devices
+
+<CardGroup cols={2}>
+  <Card title="Tablets" icon="tablet">
+    **Recommended**: iPad Pro, Samsung Galaxy Tab
+    - Minimum 10" screen
+    - Landscape orientation
+    - Mount with power supply
+  </Card>
+  <Card title="Digital Signage Displays" icon="tv">
+    **Recommended**: 32"+ commercial displays
+    - 1920x1080 or higher
+    - Connect via HDMI to mini PC
+    - Auto-power on settings
+  </Card>
+  <Card title="Desktop Computers" icon="desktop">
+    **Recommended**: Any modern computer
+    - Dual monitor support
+    - Use F11 for full-screen
+    - Configure auto-startup
+  </Card>
+  <Card title="Raspberry Pi" icon="microchip">
+    **Recommended**: Pi 4 with 4GB+ RAM
+    - Lightweight kiosk mode
+    - Chromium in kiosk mode
+    - Boot to browser
+  </Card>
+</CardGroup>
+
+### Browser Setup for Kiosk Mode
+
+For unattended digital signage displays:
+
+<CodeGroup>
+```bash Chrome Kiosk Mode (Linux)
+chromium-browser --kiosk --app=http://localhost:3000 \
+  --start-fullscreen --no-first-run \
+  --disable-infobars --disable-session-crashed-bubble
+```
+
+```bash Chrome Kiosk Mode (Windows)
+"C:\Program Files\Google\Chrome\Application\chrome.exe" \
+  --kiosk "http://localhost:3000" --start-fullscreen
+```
+
+```bash Chrome Kiosk Mode (macOS)
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
+  --kiosk http://localhost:3000 --start-fullscreen
+```
+</CodeGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Port 3000 already in use">
+  Change the port in `vite.config.ts`:
+  
+  ```typescript
+  server: {
+    port: 3001, // or any available port
+    host: '0.0.0.0',
+  }
+  ```
+  </Accordion>
+
+  <Accordion title="AI features not working">
+  1. Verify your `.env` file exists in the project root
+  2. Check that `GEMINI_API_KEY` is set correctly
+  3. Restart the dev server after changing `.env`
+  4. Check browser console for error messages
+  5. Verify your API key is valid in Google AI Studio
+  </Accordion>
+
+  <Accordion title="Build fails with TypeScript errors">
+  Ensure you're using Node.js 18+ and TypeScript 5.8+:
+  
+  ```bash
+  node --version  # Should be v18.x or higher
+  npx tsc --version  # Should be 5.8.x
+  ```
+  
+  If issues persist, try:
+  ```bash
+  rm -rf node_modules package-lock.json
+  npm install
+  ```
+  </Accordion>
+
+  <Accordion title="Images not loading in production">
+  If using external image URLs, ensure:
+  - URLs are publicly accessible
+  - HTTPS is used (required for secure contexts)
+  - CORS headers allow your domain
+  
+  For base64-embedded images (AI-generated), check localStorage size limits.
+  </Accordion>
+
+  <Accordion title="Local storage quota exceeded">
+  This happens when storing many large base64 images. Solutions:
+  1. Use external image URLs instead of AI generation
+  2. Compress images before uploading
+  3. Implement backend storage for images
+  4. Clear old/unused products from catalog
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+Now that PromoMaster Pro is installed:
+
+<CardGroup cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Create your first campaign in 5 minutes
+  </Card>
+  <Card title="Store Management" icon="building">
+    Add multiple retail locations to your network
+  </Card>
+  <Card title="Product Catalog" icon="box">
+    Build a comprehensive product library
+  </Card>
+  <Card title="Playlist Strategies" icon="list">
+    Learn best practices for engaging displays
+  </Card>
+</CardGroup>
+
+<Tip>
+For the best experience, bookmark http://localhost:3000 or create a desktop shortcut to quickly access PromoMaster Pro.
+</Tip>
+
+## Support & Resources
+
+<CardGroup cols={3}>
+  <Card title="GitHub Issues" icon="github">
+    Report bugs and request features
+  </Card>
+  <Card title="Vite Documentation" icon="bolt" href="https://vitejs.dev">
+    Learn more about the build tool
+  </Card>
+  <Card title="React 19 Docs" icon="react" href="https://react.dev">
+    Explore React 19 features
+  </Card>
+</CardGroup>

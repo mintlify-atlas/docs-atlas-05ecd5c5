@@ -1,0 +1,325 @@
+---
+title: "Management Component"
+description: "Administrative interface for creating and managing stores, products, and announcements"
+---
+
+# Management Component
+
+The Management component provides comprehensive CRUD functionality for managing stores, products, and announcements with AI-powered features for generating slogans and product images.
+
+## Component Signature
+
+```tsx
+const Management: React.FC<ManagementProps> = (props) => { ... }
+```
+
+## Props
+
+<ParamField path="stores" type="Store[]" required>
+  Array of all stores
+</ParamField>
+
+<ParamField path="products" type="Product[]" required>
+  Array of all products
+</ParamField>
+
+<ParamField path="announcements" type="Announcement[]" required>
+  Array of all announcements
+</ParamField>
+
+<ParamField path="onAddStore" type="(store: Omit<Store, 'id'>) => void" required>
+  Callback for adding a new store
+</ParamField>
+
+<ParamField path="onUpdateStore" type="(store: Store) => void" required>
+  Callback for updating an existing store
+</ParamField>
+
+<ParamField path="onDeleteStore" type="(id: string) => void" required>
+  Callback for deleting a store
+</ParamField>
+
+<ParamField path="onAddProduct" type="(product: Omit<Product, 'id'>) => void" required>
+  Callback for adding a new product
+</ParamField>
+
+<ParamField path="onUpdateProduct" type="(product: Product) => void" required>
+  Callback for updating an existing product
+</ParamField>
+
+<ParamField path="onDeleteProduct" type="(id: string) => void" required>
+  Callback for deleting a product
+</ParamField>
+
+<ParamField path="onAddAnnouncement" type="(ann: Omit<Announcement, 'id'>) => void" required>
+  Callback for adding a new announcement
+</ParamField>
+
+<ParamField path="onUpdateAnnouncement" type="(ann: Announcement) => void" required>
+  Callback for updating an existing announcement
+</ParamField>
+
+<ParamField path="onDeleteAnnouncement" type="(id: string) => void" required>
+  Callback for deleting an announcement
+</ParamField>
+
+## State Management
+
+### Local State
+
+<ResponseField name="activeTab" type="'products' | 'stores' | 'announcements'">
+  Currently active management tab
+</ResponseField>
+
+<ResponseField name="isGeneratingSlogan" type="boolean">
+  Loading state for AI slogan generation
+</ResponseField>
+
+<ResponseField name="isGeneratingImage" type="boolean">
+  Loading state for AI image generation
+</ResponseField>
+
+<ResponseField name="editingProductId" type="string | null">
+  ID of product being edited, or null for new product
+</ResponseField>
+
+<ResponseField name="editingStoreId" type="string | null">
+  ID of store being edited, or null for new store
+</ResponseField>
+
+<ResponseField name="editingAnnId" type="string | null">
+  ID of announcement being edited, or null for new announcement
+</ResponseField>
+
+<ResponseField name="storeForm" type="Omit<Store, 'id'>">
+  Current store form data
+</ResponseField>
+
+<ResponseField name="productForm" type="Omit<Product, 'id'>">
+  Current product form data
+</ResponseField>
+
+<ResponseField name="annForm" type="Omit<Announcement, 'id'>">
+  Current announcement form data
+</ResponseField>
+
+<ResponseField name="imgSourceMode" type="'url' | 'upload' | 'ai'">
+  Selected mode for product image input
+</ResponseField>
+
+## Initial Form States
+
+### INITIAL_PRODUCT_STATE
+
+```typescript
+const INITIAL_PRODUCT_STATE = {
+  name: '',
+  description: '',
+  price: 0,
+  unit: 'unidad' as UnitType,
+  category: '',
+  isPromotion: false,
+  promotionType: 'general' as PromotionType,
+  slogan: '',
+  imageUrl: '',
+  primaryColor: '#4f46e5'
+};
+```
+
+### INITIAL_ANN_STATE
+
+```typescript
+const INITIAL_ANN_STATE: Omit<Announcement, 'id'> = {
+  title: '',
+  message: '',
+  fontSize: 64,
+  fontFamily: 'font-bebas',
+  backgroundColor: '#1e293b',
+  textColor: '#ffffff',
+  textAlign: 'center',
+  hasAnimation: true
+};
+```
+
+## Products Tab Features
+
+### Form Handlers
+
+#### handleProductSubmit
+
+```tsx
+const handleProductSubmit = async (e: React.FormEvent) => Promise<void>
+```
+
+<ParamField path="e" type="React.FormEvent" required>
+  Form submission event
+</ParamField>
+
+Handles product form submission. If editing, calls `onUpdateProduct`, otherwise calls `onAddProduct`. Resets form after submission.
+
+#### handleFileUpload
+
+```tsx
+const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => void
+```
+
+<ParamField path="e" type="React.ChangeEvent<HTMLInputElement>" required>
+  File input change event
+</ParamField>
+
+Reads the uploaded file and converts it to a base64 data URL for the product image.
+
+#### handleGenerateImage
+
+```tsx
+const handleGenerateImage = async () => Promise<void>
+```
+
+Generates a product image using AI based on the product name. Requires product name to be set. Uses the `generateProductImage` service function.
+
+### Product Form Fields
+
+- **Identification**: Product name (required)
+- **Image Source**: Toggle between URL, Upload, or AI generation
+- **Price**: Numeric input (required)
+- **Unit**: Dropdown (unidad, kg, g, litro, pack)
+- **Slogan**: Text area with AI generation button
+- **Promotion Settings**: 
+  - Checkbox for "ES UNA OFERTA"
+  - Promotion type selection (general, dia, semana)
+
+### AI Features
+
+#### Slogan Generation
+
+Integrates with `generateSlogan` service:
+
+```typescript
+const s = await generateSlogan(productForm.name, productForm.description);
+setProductForm(prev => ({ ...prev, slogan: s }));
+```
+
+#### Image Generation
+
+Integrates with `generateProductImage` service:
+
+```typescript
+const imageUrl = await generateProductImage(productForm.name);
+if (imageUrl) setProductForm(prev => ({ ...prev, imageUrl }));
+```
+
+## Announcements Tab Features
+
+### Form Handlers
+
+#### handleAnnSubmit
+
+```tsx
+const handleAnnSubmit = (e: React.FormEvent) => void
+```
+
+<ParamField path="e" type="React.FormEvent" required>
+  Form submission event
+</ParamField>
+
+Handles announcement form submission. Updates existing announcement if editing, otherwise creates new one.
+
+#### handleEditAnn
+
+```tsx
+const handleEditAnn = (ann: Announcement) => void
+```
+
+<ParamField path="ann" type="Announcement" required>
+  Announcement to edit
+</ParamField>
+
+Loads announcement data into the form and scrolls to top for editing.
+
+### Announcement Form Fields
+
+- **Título Interno**: Internal reference name (required)
+- **Mensaje Publicitario**: Main message text (required)
+- **Tipografía**: Font family dropdown
+  - Impactante (Bebas)
+  - Limpio (Inter)
+  - Elegante (Serif)
+  - Técnico (Mono)
+- **Tamaño Letra**: Font size slider (20-200px)
+- **Alineación**: Text alignment buttons (left, center, right)
+- **Fondo**: Background color picker
+- **Letra**: Text color picker
+
+### Real-Time Preview
+
+The announcements tab includes a live preview that updates as form fields change:
+
+```tsx
+<div 
+  className={`${annForm.fontFamily} transition-all duration-300`}
+  style={{ 
+    fontSize: `${annForm.fontSize / 3}px`, 
+    color: annForm.textColor, 
+    textAlign: annForm.textAlign,
+    backgroundColor: annForm.backgroundColor
+  }}
+>
+  {annForm.message || 'Tu mensaje aparecerá aquí...'}
+</div>
+```
+
+## Stores Tab Features
+
+### Store Form Fields
+
+- **Nombre**: Store name (required)
+- **Dirección**: Store address (required)
+- **logoColor**: Logo background color class (currently fixed to 'bg-indigo-600')
+
+### Form Submit Handler
+
+```tsx
+onSubmit={e => {
+  e.preventDefault();
+  if (editingStoreId) { 
+    onUpdateStore({...storeForm, id: editingStoreId}); 
+    setEditingStoreId(null); 
+  }
+  else onAddStore(storeForm);
+  setStoreForm({ name: '', address: '', logoColor: 'bg-indigo-600' });
+}}
+```
+
+## List Views
+
+Each tab displays a list of existing items with:
+- Visual preview (image/icon/color indicator)
+- Primary information (name, title, etc.)
+- Edit button (loads item into form)
+- Delete button (calls respective delete callback)
+- Hover effects for better UX
+
+## Example Usage
+
+```tsx
+import Management from './components/Management';
+
+function App() {
+  return (
+    <Management
+      stores={stores}
+      products={products}
+      announcements={announcements}
+      onAddStore={handleAddStore}
+      onUpdateStore={handleUpdateStore}
+      onDeleteStore={handleDeleteStore}
+      onAddProduct={handleAddProduct}
+      onUpdateProduct={handleUpdateProduct}
+      onDeleteProduct={handleDeleteProduct}
+      onAddAnnouncement={handleAddAnnouncement}
+      onUpdateAnnouncement={handleUpdateAnnouncement}
+      onDeleteAnnouncement={handleDeleteAnnouncement}
+    />
+  );
+}
+```

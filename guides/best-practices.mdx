@@ -1,0 +1,743 @@
+---
+title: 'Best Practices for Digital Signage'
+description: 'Tips for effective digital signage including image sizes, duration timing, promotion strategies, and content mix'
+---
+
+Create compelling, professional digital signage campaigns that capture attention and drive sales.
+
+## Content Creation Fundamentals
+
+### The 3-Second Rule
+
+<Note>
+**Key Principle:** Viewers should grasp the core message within 3 seconds, even if the slide displays longer.
+</Note>
+
+Design each item with instant clarity:
+- **Product name** should be immediately readable
+- **Price** must stand out prominently
+- **Product image** should be instantly recognizable
+- **Promotion indicators** need to be obvious (badges, colors)
+
+The additional display time allows viewers to absorb details like slogan, location, and specifications.
+
+### Visual Hierarchy
+
+PromoMaster Pro's display automatically creates hierarchy:
+
+1. **Primary:** Product name (7rem-8rem Bebas Neue font)
+2. **Secondary:** Price (10rem-12rem Bebas Neue font)
+3. **Tertiary:** Slogan, location, store badge
+4. **Supporting:** Ticker, progress bar, indicators
+
+Work with this hierarchy by ensuring:
+- Product names are concise (2-5 words)
+- Prices are clean numbers, not cluttered with symbols
+- Slogans complement rather than compete with the name
+
+## Image Guidelines
+
+### Optimal Image Specifications
+
+<CardGroup cols={2}>
+  <Card title="Resolution" icon="image">
+    **Minimum:** 800×800px
+    
+    **Recommended:** 1200×1200px or higher
+    
+    **Format:** JPG, PNG, or WebP
+  </Card>
+  
+  <Card title="Aspect Ratio" icon="crop">
+    **Best:** 1:1 (square)
+    
+    **Acceptable:** 4:3, 3:2
+    
+    **Avoid:** 16:9, 21:9 (too wide/narrow)
+  </Card>
+  
+  <Card title="File Size" icon="floppy-disk">
+    **Target:** Under 500KB
+    
+    **Maximum:** 2MB
+    
+    Compress images to maintain fast load times
+  </Card>
+  
+  <Card title="Quality" icon="star">
+    **Focus:** Sharp, clear focus
+    
+    **Lighting:** Bright, even lighting
+    
+    **Background:** Clean, minimal clutter
+  </Card>
+</CardGroup>
+
+### Photography Best Practices
+
+#### Product Photography Tips
+
+<AccordionGroup>
+  <Accordion title="Lighting">
+    - **Natural light** is ideal for food products
+    - Use **diffused lighting** to avoid harsh shadows
+    - **Front lighting** works best for most retail items
+    - Avoid overhead lighting that creates dark shadows
+    - **Consistent lighting** across all product photos creates cohesion
+  </Accordion>
+  
+  <Accordion title="Composition">
+    - Center the product in frame
+    - Leave minimal empty space around edges
+    - Show the **entire product** (avoid cropping key elements)
+    - Use **neutral backgrounds** (white, light gray, natural wood)
+    - For food: include complementary items (e.g., vegetables with meat)
+  </Accordion>
+  
+  <Accordion title="Angles">
+    - **Straight-on:** Best for packaged goods
+    - **45-degree angle:** Great for bottles, cans, boxes
+    - **Top-down:** Excellent for prepared foods, pizzas, plates
+    - **Slight elevation:** Ideal for produce and fresh items
+    - Maintain consistent angles across similar product categories
+  </Accordion>
+  
+  <Accordion title="Styling">
+    - Show products in **context** when relevant (e.g., wine with glass)
+    - Keep styling **simple** - the product is the star
+    - Use **garnishes sparingly** for food items
+    - Ensure products look **fresh** (no wilted vegetables, condensation)
+    - **Color-coordinate** props with your brand palette
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+**Pro Tip:** Take photos with your smartphone at 12+ megapixels. Modern phone cameras are excellent for product photography with good lighting.
+</Tip>
+
+### Image Sourcing Options
+
+1. **Professional Photography**
+   - Highest quality, brand-consistent
+   - Investment: $200-$500 for full catalog
+   - Best for: Permanent catalog items, hero products
+
+2. **In-House Photography**
+   - Cost-effective for frequent updates
+   - Requires: Good camera/phone, lighting setup, photo backdrop
+   - Best for: Regular rotating items, seasonal products
+
+3. **AI Generation (PromoMaster Pro built-in)**
+   - Instant, free (with Gemini API)
+   - Limited realism for specific items
+   - Best for: Quick mockups, placeholder content, generic items
+
+4. **Stock Photography**
+   - Readily available, professional quality
+   - Licensing costs vary
+   - Best for: Generic categories, when product packaging varies
+
+## Duration Timing Strategy
+
+### By Location Type
+
+| Location | Viewing Pattern | Recommended Duration | Rationale |
+|----------|-----------------|----------------------|-----------|
+| **Checkout Line** | Captive audience, focused | 8-12 seconds | Viewers have time to read everything |
+| **Store Entrance** | Quick glance, moving | 5-7 seconds | Catch attention as people enter |
+| **High-Traffic Aisle** | Passing by, distracted | 6-8 seconds | Balance readability with flow |
+| **Waiting Area** | Seated, idle | 10-15 seconds | Can include more content/details |
+| **Window Display** | Street traffic, rapid | 4-6 seconds | Maximum impact, minimal text |
+| **Behind Counter** | Service interaction | 7-10 seconds | Supports staff conversations |
+
+### Dynamic Duration Technique
+
+<Steps>
+  <Step title="Create Two Playlists">
+    Build a "Short" playlist (5-6 seconds) and a "Long" playlist (9-10 seconds) with the same content.
+  </Step>
+  
+  <Step title="Match to Traffic Patterns">
+    - **Peak hours:** Use short durations (more items cycle, better for crowds)
+    - **Slow hours:** Use long durations (viewers have more time)
+  </Step>
+  
+  <Step title="Switch During Day">
+    Manually update the duration in **Panel de Control** based on time of day.
+  </Step>
+</Steps>
+
+<Note>
+In PromoMaster Pro, set duration in the **Segundos** field at the top-right of the Dashboard before launching each campaign.
+</Note>
+
+## Promotion Strategies
+
+### Effective Promotion Mix
+
+A well-balanced campaign combines different promotion types:
+
+**Ratio Guidelines:**
+- **40%** - Regular products (your best-sellers, staples)
+- **35%** - Promotional offers (discounts, deals)
+- **15%** - Seasonal/featured items (new arrivals, specialty)
+- **10%** - Informational announcements (hours, events, services)
+
+<Tip>
+Too many promotions dilute their impact. If everything is "on sale," nothing stands out.
+</Tip>
+
+### Promotion Types in PromoMaster Pro
+
+Set promotion types in **Gestión Total > Productos** when marking items as **ES UNA OFERTA**:
+
+#### Oferta Simple (`general`)
+
+**Use for:**
+- Ongoing discounts
+- Clearance items
+- Bundle deals
+- Multi-buy offers
+
+**Display:** "¡OFERTA IMPERDIBLE!" badge
+
+**Best practices:**
+- Clearly show the value proposition
+- Include original vs. sale price if possible (add to slogan)
+- Don't overuse - maintain 2-3 general offers max per campaign
+
+#### Oferta del Día (`dia`)
+
+**Use for:**
+- Daily doorbusters
+- Flash sales
+- Limited quantity items
+- Fresh daily specials
+
+**Display:** "¡OFERTA DEL DÍA!" badge
+
+**Best practices:**
+- **Change daily** - viewers expect different content
+- Feature high-margin or overstocked items
+- Create urgency: "Today Only!" in slogan
+- Rotate categories (Monday: Meat, Tuesday: Produce, etc.)
+
+#### Oferta Semanal (`semana`)
+
+**Use for:**
+- Weekly featured deals
+- Ad circular items
+- Planned promotional periods
+- Seasonal campaigns
+
+**Display:** "¡OFERTA DE LA SEMANA!" badge
+
+**Best practices:**
+- Update every Monday for consistency
+- Feature 3-5 items per week
+- Align with print/digital marketing
+- Build anticipation with teasers
+
+### Promotion Rotation Calendar
+
+<Steps>
+  <Step title="Plan Monthly Themes">
+    Align with seasons, holidays, or customer behavior:
+    - January: Health/wellness products
+    - February: Valentine's Day items
+    - July: Grilling season, summer produce
+    - November: Holiday prep, baking supplies
+  </Step>
+  
+  <Step title="Schedule Weekly Rotations">
+    Change weekly promotions every Monday:
+    - Week 1: Meat & protein
+    - Week 2: Produce & fresh
+    - Week 3: Pantry staples
+    - Week 4: Specialty & gourmet
+  </Step>
+  
+  <Step title="Implement Daily Specials">
+    Consistent daily patterns build habits:
+    - Monday: Family meal deals
+    - Tuesday: Senior discount day
+    - Wednesday: Midweek markdowns
+    - Thursday: Weekend prep items
+    - Friday: Premium selections
+  </Step>
+</Steps>
+
+## Content Mix and Sequencing
+
+### Playlist Sequencing Strategy
+
+The order of items in your **Mi Secuencia** matters.
+
+#### Pattern: Promotion Sandwich
+
+Alternate between promotional and regular items:
+
+```
+1. Promotional offer (grab attention)
+2. Regular product A (establish value)
+3. Regular product B (maintain interest)
+4. Promotional offer (re-engage)
+5. Announcement (break pattern, provide info)
+6. Regular product C (transition back)
+7. Promotional offer (strong finish)
+```
+
+**Benefits:**
+- Maintains viewer interest through variety
+- Promotions don't compete with each other
+- Regular products appear valuable by association
+
+#### Pattern: Category Blocks
+
+Group similar products together:
+
+```
+1. Announcement: "Fresh Meat Department"
+2. Ribeye steak (promotion)
+3. Chicken breast (regular)
+4. Ground beef (promotion)
+5. Announcement: "Produce Section"
+6. Organic apples (regular)
+7. Seasonal berries (promotion)
+```
+
+**Benefits:**
+- Helps viewers navigate store mentally
+- Creates shopping list in viewer's mind
+- Logical flow matches physical store layout
+
+<Warning>
+**Avoid These Sequencing Mistakes:**
+- Multiple announcements back-to-back (boring)
+- All promotions clustered (overwhelming)
+- Long sequences of similar items (monotonous)
+- Starting with announcements (missed opportunity for impact)
+</Warning>
+
+### Announcement Integration
+
+Use announcements strategically, not as filler:
+
+**Effective Announcement Types:**
+
+1. **Store Hours** (especially during holidays)
+   ```
+   Title: Holiday Hours
+   Message: Open 8AM-6PM Thanksgiving Day
+            Regular Hours Resume Friday
+   Duration: 7-8 seconds
+   ```
+
+2. **Services Available**
+   ```
+   Title: Services
+   Message: Free Knife Sharpening
+            Custom Butcher Cuts
+            Party Platters Available
+   Duration: 8-10 seconds
+   ```
+
+3. **Upcoming Events**
+   ```
+   Title: Wine Tasting
+   Message: Saturday 2-5PM
+            Meet the Winemaker
+            Free Samples
+   Duration: 7-8 seconds
+   ```
+
+4. **Thank You Messages**
+   ```
+   Title: Thank You
+   Message: We Appreciate Your Business
+            Serving the Community Since 1985
+   Duration: 6-7 seconds
+   ```
+
+<Tip>
+**Announcement Frequency:** Include 1 announcement for every 5-7 products in your sequence. More than this becomes tiresome.
+</Tip>
+
+## Color Psychology and Branding
+
+### Color Selection by Product Category
+
+Use PromoMaster Pro's `primaryColor` field strategically:
+
+#### Food Categories
+
+**Red (`#dc2626`, `#b91c1c`):**
+- Stimulates appetite
+- Creates urgency
+- Best for: Meat, tomatoes, berries, promotional items
+
+**Green (`#10b981`, `#22c55e`):**
+- Suggests freshness and health
+- Conveys natural/organic
+- Best for: Produce, salads, organic items, eco-friendly products
+
+**Orange (`#f97316`, `#ea580c`):**
+- Energetic and inviting
+- Increases impulse buying
+- Best for: Bakery, snacks, promotions, citrus fruits
+
+**Yellow (`#eab308`, `#fbbf24`):**
+- Grabs attention
+- Conveys happiness
+- Best for: Dairy, butter, lemons, caution items (limited time offers)
+
+**Blue (`#3b82f6`, `#2563eb`):**
+- Trustworthy and premium
+- Suppresses appetite (use carefully with food)
+- Best for: Seafood, water, frozen items, cleaning products
+
+**Brown/Amber (`#b45309`, `#d97706`):**
+- Warm and natural
+- Suggests quality and tradition
+- Best for: Bakery, coffee, chocolate, grains
+
+**Purple (`#7c3aed`, `#a855f7`):**
+- Luxury and sophistication
+- Premium positioning
+- Best for: Wine, premium items, specialty foods, desserts
+
+#### Non-Food Retail
+
+**Pink (`#ec4899`):** Beauty, cosmetics, feminine products
+**Gray (`#64748b`):** Technology, appliances, professional items
+**Teal (`#14b8a6`):** Health, wellness, spa products
+**Indigo (`#4f46e5`):** Corporate, services, financial products
+
+### Brand Consistency
+
+If your store has established brand colors:
+
+1. Use brand colors for **all announcements**
+2. Use brand colors as **primary theme** for 60% of products
+3. Use category-specific colors for **remaining 40%** to add variety
+4. **Never** use competitor colors
+
+<Note>
+PromoMaster Pro's default indigo (`#4f46e5`) is versatile and professional. Use it as a fallback when uncertain.
+</Note>
+
+## Content Lifecycle Management
+
+### When to Update Content
+
+<Steps>
+  <Step title="Daily Updates">
+    - Daily special promotions
+    - "Oferta del Día" items
+    - Sold-out item removal
+    - Price changes
+  </Step>
+  
+  <Step title="Weekly Updates">
+    - Weekly promotions
+    - Rotating featured products
+    - New arrival additions
+    - Seasonal item highlights
+  </Step>
+  
+  <Step title="Monthly Updates">
+    - Full catalog review
+    - Remove outdated products
+    - Update store hours/information
+    - Refresh all product images
+  </Step>
+  
+  <Step title="Quarterly Updates">
+    - Seasonal theme changes
+    - Complete campaign overhaul
+    - Brand refresh (colors, styles)
+    - Competitive analysis and adjustments
+  </Step>
+</Steps>
+
+### Keeping Content Fresh
+
+**Freshness Indicators:**
+- High-frequency customers see the same content 3+ times
+- Foot traffic decreases in front of displays
+- Staff mentions that displays are "old"
+- Seasonal mismatches (winter content in spring)
+
+**Refresh Strategies:**
+1. **Rotate products:** Move items in/out of rotation every 2 weeks
+2. **Update slogans:** Change marketing messages monthly
+3. **Refresh images:** Re-photograph products quarterly with new styling
+4. **Vary sequences:** Create 3-4 different playlists and alternate weekly
+5. **Seasonal overlays:** Add seasonal elements to existing products
+
+## Technical Best Practices
+
+### Data Management
+
+<Warning>
+PromoMaster Pro stores all data in browser localStorage. Take precautions:
+
+- **Export data regularly** (manually copy from developer console)
+- **Don't clear browser data** without backing up
+- **Test in one browser** before deploying to display screens
+- **Document your products** in a spreadsheet as backup
+</Warning>
+
+#### Backup Your Data
+
+Manual backup process:
+
+1. Open PromoMaster Pro in Chrome/Edge/Firefox
+2. Press `F12` to open Developer Tools
+3. Go to **Console** tab
+4. Run: `localStorage.getItem('promomaster_data_v2')`
+5. Copy the output and save to a text file
+6. To restore: `localStorage.setItem('promomaster_data_v2', 'PASTE_DATA_HERE')`
+
+### Display Hardware Considerations
+
+**Screen Orientation:** Landscape (horizontal) is optimal for PromoMaster Pro's layout
+
+**Resolution:** Minimum 1920×1080 (Full HD), ideal 3840×2160 (4K)
+
+**Screen Size:**
+- **32-43 inches:** Checkout counters, small spaces
+- **50-65 inches:** Main aisles, high-traffic areas
+- **75+ inches:** Store entrances, large spaces
+
+**Browser:**
+- Chrome or Edge (best compatibility)
+- Enable fullscreen mode (F11)
+- Disable browser auto-updates during store hours
+- Pin tabs to prevent accidental closing
+
+**Computer/Device:**
+- Minimum: Intel i3/Ryzen 3, 4GB RAM
+- Recommended: Intel i5/Ryzen 5, 8GB RAM
+- Ensure power settings never sleep/hibernate
+- Disable Windows updates during business hours
+
+### Performance Optimization
+
+<CardGroup cols={2}>
+  <Card title="Image Compression" icon="file-zipper">
+    Use tools like TinyPNG or Squoosh to compress images to under 500KB without visible quality loss.
+  </Card>
+  
+  <Card title="Limit Playlist Size" icon="list">
+    Keep playlists under 20 items. Longer sequences increase load times and viewer fatigue.
+  </Card>
+  
+  <Card title="Browser Restart" icon="rotate">
+    Restart the browser daily (early morning before opening) to clear memory.
+  </Card>
+  
+  <Card title="Cache Management" icon="database">
+    Clear cache monthly, but remember to backup localStorage first!
+  </Card>
+</CardGroup>
+
+## Testing and Optimization
+
+### Pre-Launch Checklist
+
+Before going live with a campaign:
+
+- [ ] All product images load correctly (no broken images)
+- [ ] Prices are accurate and up-to-date
+- [ ] Promotion badges match current offers
+- [ ] Store information is correct (name, address)
+- [ ] Text is free of spelling/grammar errors
+- [ ] Color contrast is sufficient for readability
+- [ ] Duration allows comfortable viewing
+- [ ] Sequence order flows logically
+- [ ] Total sequence length is appropriate (3-10 minutes ideal)
+- [ ] Announcements have correct information (hours, dates)
+- [ ] Test display on actual hardware at actual viewing distance
+
+### A/B Testing Ideas
+
+<Accordion title="Test Duration Impact">
+Run two identical campaigns with different durations:
+- **Week 1:** 6 seconds per item
+- **Week 2:** 9 seconds per item
+
+Measure product sales or conduct customer surveys to determine preference.
+</Accordion>
+
+<Accordion title="Test Sequence Order">
+Compare performance of different sequencing patterns:
+- **Pattern A:** Alternating promotions and regular items
+- **Pattern B:** Category blocks
+
+Track which generates more inquiries or sales.
+</Accordion>
+
+<Accordion title="Test Color Themes">
+For the same product:
+- **Theme A:** Traditional category color (e.g., red for meat)
+- **Theme B:** Brand color
+
+See which drives more engagement or purchases.
+</Accordion>
+
+<Accordion title="Test Announcement Frequency">
+- **Mix A:** 1 announcement per 8 products
+- **Mix B:** 1 announcement per 4 products
+
+Monitor customer awareness of announced information.
+</Accordion>
+
+### Measuring Success
+
+**Quantitative Metrics:**
+- Sales lift for featured products (before/after display)
+- Foot traffic patterns near displays (observation)
+- Customer questions about displayed items (staff tracking)
+- Redemption of announced offers (coupon codes, special requests)
+
+**Qualitative Feedback:**
+- Customer surveys: "Did you notice our digital displays?"
+- Staff feedback: "Are customers mentioning displayed products?"
+- Direct observation: Do people stop and look?
+- Social media: Are customers photographing/sharing displays?
+
+## Common Mistakes to Avoid
+
+<Warning>
+**Top 10 Digital Signage Mistakes:**
+
+1. **Too much text** - Keep messages concise
+2. **Low-resolution images** - Use 1200×1200px minimum
+3. **Poor contrast** - Ensure text is readable
+4. **Outdated content** - Update stale offers immediately
+5. **Wrong duration** - Too fast (under 4s) or too slow (over 12s)
+6. **Excessive animations** - Subtle is professional
+7. **Inconsistent branding** - Stick to brand colors
+8. **Information overload** - One message per slide
+9. **Ignoring viewing distance** - Test from actual distance
+10. **No call-to-action** - Use slogans to drive action
+</Warning>
+
+## Next-Level Strategies
+
+### Daypart Programming
+
+Tailor content to time of day:
+
+**Morning (6am-10am):**
+- Breakfast items
+- Coffee, bakery
+- Grab-and-go options
+- Quick meal solutions
+
+**Midday (10am-2pm):**
+- Lunch items
+- Prepared foods
+- Snacks
+- Beverages
+
+**Afternoon (2pm-6pm):**
+- Dinner components
+- Family meal deals
+- Fresh produce
+- Meal planning items
+
+**Evening (6pm-close):**
+- Tomorrow's specials
+- Breakfast preview
+- Store hours
+- Thank you messages
+
+### Cross-Merchandising
+
+Use displays to suggest complementary purchases:
+
+- Show steak → Add slogan: "Try with our fresh chimichurri sauce!"
+- Show pasta → Slogan: "Perfect with our house marinara"
+- Show wine → Slogan: "Pairs beautifully with aged cheeses"
+
+This drives add-on sales and increases basket size.
+
+### Storytelling Approach
+
+Build narratives across your sequence:
+
+```
+Slide 1: Announcement - "Taco Tuesday Starts Here"
+Slide 2: Ground beef (promotion)
+Slide 3: Fresh tortillas (regular)
+Slide 4: Salsa & guacamole (regular)
+Slide 5: Mexican cheese blend (promotion)
+Slide 6: Announcement - "Everything You Need for Taco Night"
+```
+
+This creates a mental shopping mission for customers.
+
+## Resources and Tools
+
+### Recommended Tools
+
+**Image Editing:**
+- **Canva** (free/paid): Easy graphic design, templates
+- **GIMP** (free): Advanced photo editing
+- **Photopea** (free web): Photoshop alternative
+
+**Image Compression:**
+- **TinyPNG** (free web): PNG/JPG compression
+- **Squoosh** (free web): Google's image optimizer
+- **ImageOptim** (free Mac): Batch compression
+
+**Color Selection:**
+- **Coolors.co** (free web): Color palette generator
+- **Adobe Color** (free web): Color wheel and schemes
+- **ColorSpace** (free web): Generate color gradients
+
+**Stock Photography:**
+- **Unsplash** (free): High-quality stock photos
+- **Pexels** (free): Free stock photos and videos
+- **Adobe Stock** (paid): Professional product photos
+
+### Further Reading
+
+<CardGroup cols={3}>
+  <Card title="Creating First Campaign" href="/guides/creating-first-campaign">
+    Step-by-step guide to launching your first display
+  </Card>
+  
+  <Card title="Managing Stores" href="/guides/managing-stores">
+    Multi-location setup and branding
+  </Card>
+  
+  <Card title="Customizing Display" href="/guides/customizing-display">
+    Technical customization options
+  </Card>
+</CardGroup>
+
+---
+
+## Summary Checklist
+
+Use this quick checklist for every campaign:
+
+- ✅ Images are 1200×1200px, under 500KB
+- ✅ Product names are 2-5 words
+- ✅ Prices are current and accurate
+- ✅ 40% regular / 35% promo / 15% featured / 10% announcements
+- ✅ Duration is 6-8 seconds for most items
+- ✅ Sequence alternates between item types
+- ✅ Colors match categories and brand
+- ✅ Text has sufficient contrast
+- ✅ Total sequence is 3-10 minutes
+- ✅ Content is updated regularly
+- ✅ Tested on actual display hardware
+- ✅ Data is backed up
+
+<Note>
+Digital signage is an evolving art. Continuously test, measure, and refine your approach based on customer response and sales data.
+</Note>

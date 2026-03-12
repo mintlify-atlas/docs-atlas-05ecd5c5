@@ -1,0 +1,117 @@
+---
+title: 'Store Management'
+description: 'Manage multiple retail store locations with individual branding'
+---
+
+## Overview
+
+The Store Management feature allows you to create and manage multiple retail store locations within PromoMaster Pro. Each store can have its own identity, address, and branding, making it easy to run multi-location digital signage campaigns.
+
+## Accessing Store Management
+
+<Steps>
+  <Step title="Navigate to Management">
+    Click on **Gestión Total** in the left sidebar to access the management interface.
+  </Step>
+  <Step title="Select Stores Tab">
+    Click on the **Sucursales** tab at the top of the page to view and manage your stores.
+  </Step>
+</Steps>
+
+## Creating a New Store
+
+<Steps>
+  <Step title="Fill Store Information">
+    In the "Nuevo Local" form on the left, enter the following information:
+    - **Nombre**: The name of your store location (e.g., "Sucursal Central")
+    - **Dirección**: The physical address of the store (e.g., "Av. Libertador 1234")
+  </Step>
+  <Step title="Save the Store">
+    Click the **Guardar Local** button to create the store.
+  </Step>
+</Steps>
+
+<Note>
+  A default store "Sucursal Central" is automatically created when you first use PromoMaster Pro.
+</Note>
+
+## Store Properties
+
+Each store has the following properties:
+
+<CardGroup cols={2}>
+  <Card title="Store Name" icon="building">
+    The display name for your retail location. This appears on promotional displays and helps customers identify the store.
+  </Card>
+  <Card title="Address" icon="location-dot">
+    The physical address of the store. This is displayed prominently on product advertisements to help customers find your location.
+  </Card>
+  <Card title="Logo Color" icon="palette">
+    A color identifier automatically assigned to each store, used for visual differentiation in the interface.
+  </Card>
+</CardGroup>
+
+## Managing Existing Stores
+
+### Editing a Store
+
+1. Find the store you want to edit in the list on the right
+2. Click the **Edit** icon (pencil) next to the store name
+3. The form on the left will populate with the store's current information
+4. Make your changes and click **Guardar Local**
+
+### Deleting a Store
+
+<Warning>
+  Deleting a store is permanent and cannot be undone. Make sure you no longer need the store before deleting it.
+</Warning>
+
+1. Find the store you want to delete in the list
+2. Click the **Delete** icon (trash can) next to the store name
+3. The store will be removed immediately
+
+## Store Display in Playlists
+
+When you create a display playlist in the Dashboard:
+
+1. Select the target store from the **Local** dropdown in the top right
+2. The selected store's name and address will appear on all promotional displays
+3. This ensures customers know exactly which location is offering the promotions
+
+<Tip>
+  Keep your store addresses up to date and descriptive. They appear prominently on digital displays and help drive foot traffic to your locations.
+</Tip>
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Use Clear Store Names">
+    Use descriptive names that clearly identify each location, such as:
+    - "Downtown Mall Location"
+    - "Westside Shopping Center"
+    - "Airport Terminal 3"
+    
+    This makes it easier to select the correct store when creating display playlists.
+  </Accordion>
+  
+  <Accordion title="Include Complete Addresses">
+    Provide full street addresses including:
+    - Street number and name
+    - City and postal code (if applicable)
+    - Landmarks or mall names for easier customer navigation
+  </Accordion>
+  
+  <Accordion title="Regular Updates">
+    Review your store list regularly to:
+    - Remove closed locations
+    - Update addresses if stores relocate
+    - Add new locations as your business grows
+  </Accordion>
+</AccordionGroup>
+
+## Technical Details
+
+- All store data is saved automatically to browser local storage
+- Each store is assigned a unique ID for internal tracking
+- Store selection is required before launching any display playlist
+- The first store in your list is selected by default in the Dashboard

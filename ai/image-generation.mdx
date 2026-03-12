@@ -1,0 +1,194 @@
+---
+title: AI Image Generation
+description: Generate professional product photography using Google Gemini's image generation capabilities
+---
+
+PromoMaster Pro's AI image generation feature creates high-quality, professional product photography automatically. Simply provide a product name, and the AI generates studio-quality images with cinematic lighting and clean backgrounds.
+
+## Overview
+
+The image generation feature uses **gemini-2.5-flash-image**, Google's advanced multimodal model specifically designed for creating photorealistic images. Each generated image is optimized for digital signage with professional studio photography aesthetics.
+
+<Note>
+  Image generation requires a configured Google Gemini API key. See [API Setup](/ai/api-setup) for instructions.
+</Note>
+
+## How to Generate Images
+
+<Steps>
+  <Step title="Enter Product Name">
+    In the promotion editor, enter your product name in the designated field
+  </Step>
+  
+  <Step title="Click Generate Image">
+    Click the AI image generation button to start the process
+  </Step>
+  
+  <Step title="Wait for Generation">
+    The AI typically takes 3-10 seconds to generate a high-quality image
+  </Step>
+  
+  <Step title="Review and Use">
+    The generated image appears in your promotion. You can regenerate if desired
+  </Step>
+</Steps>
+
+## Image Specifications
+
+Generated images include:
+
+- **Resolution**: 4K quality for crisp display on large screens
+- **Aspect Ratio**: 1:1 (square) by default, perfect for social media and displays
+- **Style**: Professional commercial studio photography
+- **Lighting**: Cinematic lighting with proper shadows and highlights
+- **Background**: Clean, professional backgrounds that don't distract from the product
+- **Format**: Base64-encoded data URL for immediate use
+
+## Technical Implementation
+
+Here's how the image generation works under the hood:
+
+<CodeGroup>
+
+```typescript services/geminiService.ts
+export const generateProductImage = async (productName: string): Promise<string | null> => {
+  try {
+    const prompt = `A professional, high-quality commercial studio photography of ${productName}. Clean background, cinematic lighting, 4k resolution, hyper-realistic, professional product placement.`;
+    
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash-image',
+      contents: {
+        parts: [{ text: prompt }]
+      },
+      config: {
+        imageConfig: {
+          aspectRatio: "1:1"
+        }
+      }
+    });
+
+    // Iterate through parts to find the image data
+    for (const part of response.candidates?.[0]?.content?.parts || []) {
+      if (part.inlineData) {
+        return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+      }
+    }
+    return null;
+  } catch (error) {
+    console.error("Error generating image:", error);
+    return null;
+  }
+};
+```
+
+</CodeGroup>
+
+## Prompt Engineering
+
+The AI uses a carefully crafted prompt to ensure consistent, high-quality results:
+
+```text
+A professional, high-quality commercial studio photography of {productName}. 
+Clean background, cinematic lighting, 4k resolution, hyper-realistic, 
+professional product placement.
+```
+
+**Key prompt elements**:
+- "Professional commercial studio photography" sets the quality bar
+- "Clean background" ensures the product is the focus
+- "Cinematic lighting" creates appealing visual depth
+- "4k resolution" and "hyper-realistic" maximize image quality
+- "Professional product placement" optimizes composition
+
+## Error Handling
+
+<Warning>
+  If image generation fails (due to API errors, network issues, or invalid product names), the function returns `null` and logs the error to the console. Always check for null values when using this feature.
+</Warning>
+
+Common reasons for generation failure:
+
+- **Invalid API Key**: Ensure your Gemini API key is correctly configured
+- **Network Issues**: Check your internet connection
+- **Rate Limiting**: You may have exceeded your API quota
+- **Inappropriate Content**: Some product names may be filtered by AI safety systems
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Product Naming" icon="tag">
+    Be specific and descriptive with product names:
+    - ✅ "Red Nike Running Shoes"
+    - ✅ "Samsung 55-inch 4K Smart TV"
+    - ❌ "Thing"
+    - ❌ "Product123"
+  </Accordion>
+  
+  <Accordion title="Generation Time" icon="clock">
+    Image generation typically takes 3-10 seconds. During peak times, it may take longer. Don't click the button multiple times—wait for the first request to complete.
+  </Accordion>
+  
+  <Accordion title="Image Caching" icon="database">
+    Consider saving generated images to avoid repeated API calls for the same product. This saves API quota and improves performance.
+  </Accordion>
+</AccordionGroup>
+
+## API Integration Example
+
+Here's how to integrate image generation in your application:
+
+```typescript
+import { generateProductImage } from './services/geminiService';
+
+// In your component or API route
+const handleGenerateImage = async () => {
+  const productName = "Wireless Bluetooth Headphones";
+  
+  const imageDataUrl = await generateProductImage(productName);
+  
+  if (imageDataUrl) {
+    // Use the base64 data URL directly in an img tag
+    setProductImage(imageDataUrl);
+  } else {
+    // Handle error - show fallback or error message
+    console.error("Failed to generate image");
+  }
+};
+```
+
+<Tip>
+  The returned image is a data URL (base64-encoded) that can be used directly in HTML `<img>` tags or saved to a database without additional processing.
+</Tip>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Images look incorrect or distorted">
+    - Ensure your product name is clear and descriptive
+    - Try regenerating with a more specific product name
+    - Check that you're using the latest version of the API
+  </Accordion>
+  
+  <Accordion title="Generation takes too long">
+    - Check your network connection
+    - Verify Google Gemini API status
+    - Consider implementing a timeout (recommended: 30 seconds)
+  </Accordion>
+  
+  <Accordion title="Getting null responses">
+    - Verify your API key is valid and has quota remaining
+    - Check the console for specific error messages
+    - Ensure the product name doesn't contain inappropriate content
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Generate Slogans" icon="pen" href="/ai/slogan-generation">
+    Learn how to create AI-powered marketing slogans
+  </Card>
+  <Card title="API Setup" icon="key" href="/ai/api-setup">
+    Configure your Google Gemini API key
+  </Card>
+</CardGroup>

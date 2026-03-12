@@ -1,0 +1,332 @@
+---
+title: 'Announcements (Avisos Libres)'
+description: 'Create custom text-based announcements with full typography and styling control'
+---
+
+## Overview
+
+Announcements (Avisos Libres) are custom text-based displays for non-product messaging. Use them for store hours, special events, holiday greetings, policy notices, or any text-based communication you want to display on your digital signage.
+
+Unlike products, announcements don't include pricing or images—they focus entirely on your custom message with full typographic control.
+
+## Accessing Announcement Management
+
+<Steps>
+  <Step title="Navigate to Management">
+    Click **Gestión Total** in the left sidebar.
+  </Step>
+  <Step title="Select Announcements Tab">
+    Click the **Avisos Libres** tab to access the announcement editor.
+  </Step>
+</Steps>
+
+## Creating a New Announcement
+
+### Basic Content
+
+<Steps>
+  <Step title="Enter Title">
+    In the **Título Interno** field, enter a descriptive title for your own reference (e.g., "Horario de Verano").
+    
+    <Note>
+      This title is for internal organization only—it doesn't appear on the display screen.
+    </Note>
+  </Step>
+  
+  <Step title="Write Your Message">
+    In the **Mensaje Publicitario** textarea, enter the text you want to display on screen. This is what customers will see.
+    
+    Examples:
+    - "Estamos abiertos de 8 AM a 10 PM todos los días"
+    - "¡Felices Fiestas! Gracias por elegirnos"
+    - "Ofertas válidas hasta agotar stock"
+  </Step>
+</Steps>
+
+### Typography Settings
+
+<CardGroup cols={2}>
+  <Card title="Font Family" icon="font">
+    Choose from four typeface options:
+    - **Impactante (Bebas)**: Bold, condensed, great for headlines
+    - **Limpio (Inter)**: Modern sans-serif, highly readable
+    - **Elegante (Serif)**: Traditional, sophisticated look
+    - **Técnico (Mono)**: Monospace, technical appearance
+  </Card>
+  
+  <Card title="Font Size" icon="text-size">
+    Adjust text size using the slider:
+    - **Range**: 20px to 200px
+    - **Default**: 64px
+    - **Real-time preview** updates as you drag
+  </Card>
+</CardGroup>
+
+### Styling Options
+
+#### Text Alignment
+
+Choose how your text is aligned on the display:
+
+<Tabs>
+  <Tab title="Left">
+    Text aligns to the left edge. Best for:
+    - Multi-line messages
+    - Lists or bullet points
+    - Formal notices
+  </Tab>
+  <Tab title="Center">
+    Text centers on the screen. Best for:
+    - Short headlines
+    - Greetings and welcomes
+    - Single impactful statements
+  </Tab>
+  <Tab title="Right">
+    Text aligns to the right edge. Best for:
+    - Stylistic emphasis
+    - Complementing left-aligned elements
+  </Tab>
+</Tabs>
+
+#### Color Configuration
+
+<Steps>
+  <Step title="Background Color">
+    Click the **Fondo** color picker to choose the background color for your announcement display.
+    
+    Default: `#1e293b` (dark slate)
+  </Step>
+  
+  <Step title="Text Color">
+    Click the **Letra** color picker to set the text color.
+    
+    Default: `#ffffff` (white)
+  </Step>
+</Steps>
+
+<Tip>
+  Ensure high contrast between text and background colors for maximum readability on digital displays. Dark backgrounds with light text or vice versa work best.
+</Tip>
+
+### Real-Time Preview
+
+As you make changes, the **Vista Previa Real-Time** panel on the right updates instantly, showing exactly how your announcement will appear on the display screen.
+
+The preview includes:
+- Scaled-down aspect ratio (16:10)
+- Actual font family rendering
+- Live color updates
+- Text alignment visualization
+
+## Advanced Options
+
+<Accordion title="Animation Effects">
+  The `hasAnimation` property (default: `true`) enables a subtle shine effect animation over the announcement background. This cannot currently be disabled through the UI but can be modified in the data structure.
+</Accordion>
+
+## Managing Announcements
+
+### Viewing Saved Announcements
+
+Your announcements appear in the **Avisos Guardados** section below the preview, showing:
+- A colored icon using the announcement's background color
+- The announcement title
+- Font family and size details
+
+### Editing an Announcement
+
+1. Find the announcement in the **Avisos Guardados** list
+2. Click the **Edit** icon (pencil)
+3. The form will populate with the announcement's current settings
+4. Make your changes
+5. Click **Actualizar Aviso** to save
+
+<Note>
+  The page automatically scrolls to the top when you click edit, making it easy to see the form and preview.
+</Note>
+
+### Deleting an Announcement
+
+1. Click the **Delete** icon (trash can) next to the announcement
+2. The announcement is removed immediately
+3. A confirmation notification appears
+
+## Using Announcements in Displays
+
+Once created, announcements can be added to display playlists:
+
+1. Go to **Panel de Control** (Dashboard)
+2. Switch to the **Avisos Libres** tab
+3. Browse your announcements
+4. Click **+** to add to your playlist sequence
+5. Or click **Play** to launch immediately
+
+See [Playlist Builder](/features/playlist-builder) for more details on mixing products and announcements.
+
+## Display Appearance
+
+When an announcement is displayed on digital signage:
+
+- **Full-screen** with your chosen background color
+- **Your message** displays in the selected font, size, and color
+- **Store name** appears in a badge at the top with a megaphone icon
+- **Animated ticker** scrolls at the bottom with the announcement title and store info
+- Optional **shine effect** animation adds visual interest
+
+## Typography Guide
+
+### Font Families in Detail
+
+<CardGroup cols={2}>
+  <Card title="Bebas Neue (Impactante)" icon="bolt">
+    **Best for:**
+    - Bold statements
+    - Price callouts
+    - Event announcements
+    
+    **Character:** Condensed, all-caps style, high impact
+  </Card>
+  
+  <Card title="Inter (Limpio)" icon="check">
+    **Best for:**
+    - Operating hours
+    - Policy information
+    - General announcements
+    
+    **Character:** Clean, modern, highly legible
+  </Card>
+  
+  <Card title="Serif (Elegante)" icon="star">
+    **Best for:**
+    - Holiday greetings
+    - Thank you messages
+    - Formal notices
+    
+    **Character:** Traditional, sophisticated, friendly
+  </Card>
+  
+  <Card title="Monospace (Técnico)" icon="terminal">
+    **Best for:**
+    - Technical information
+    - Reference numbers
+    - Modern aesthetic
+    
+    **Character:** Fixed-width, systematic, contemporary
+  </Card>
+</CardGroup>
+
+### Size Recommendations
+
+<Tabs>
+  <Tab title="Short Messages (1-10 words)">
+    **Recommended size:** 120-200px
+    
+    Large, bold text for maximum impact. Perfect for:
+    - "¡ABIERTO!"
+    - "GRACIAS POR SU COMPRA"
+    - "HORARIO ESPECIAL"
+  </Tab>
+  
+  <Tab title="Medium Messages (10-30 words)">
+    **Recommended size:** 64-100px
+    
+    Balanced readability. Good for:
+    - Store hours with details
+    - Brief policy statements
+    - Event invitations
+  </Tab>
+  
+  <Tab title="Long Messages (30+ words)">
+    **Recommended size:** 30-60px
+    
+    Smaller text for detailed information:
+    - Complete operating schedules
+    - Multi-point policies
+    - Detailed announcements
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Keep Messages Concise">
+    Digital signage displays move quickly. Keep messages brief and scannable:
+    - One main idea per announcement
+    - Use short sentences
+    - Avoid complex paragraphs
+  </Accordion>
+  
+  <Accordion title="Choose Colors Wisely">
+    Color combinations affect readability:
+    - High contrast is essential (dark on light or light on dark)
+    - Avoid red text on green background (and vice versa)
+    - Test on an actual display screen if possible
+    - Consider brand colors for consistency
+  </Accordion>
+  
+  <Accordion title="Match Font to Message">
+    Different fonts convey different tones:
+    - Bebas for urgency and excitement
+    - Inter for professionalism and clarity
+    - Serif for warmth and tradition
+    - Mono for modern, technical vibe
+  </Accordion>
+  
+  <Accordion title="Use Title as Organization Tool">
+    Since titles are internal-only, use them to:
+    - Categorize announcements ("Hours - Summer", "Hours - Winter")
+    - Date announcements ("Holiday 2024", "Sale June")
+    - Note status ("ACTIVE - Store Hours", "DRAFT - Event")
+  </Accordion>
+</AccordionGroup>
+
+## Common Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Operating Hours" icon="clock">
+    ```
+    Title: Horario Regular
+    Message: Lunes a Sábado
+    8:00 AM - 9:00 PM
+    Domingos: 9:00 AM - 6:00 PM
+    Font: Inter, 72px
+    ```
+  </Card>
+  
+  <Card title="Holiday Greetings" icon="gift">
+    ```
+    Title: Navidad 2024
+    Message: ¡Felices Fiestas!
+    Gracias por preferirnos
+    Font: Serif, 120px
+    ```
+  </Card>
+  
+  <Card title="Promotional Terms" icon="file-contract">
+    ```
+    Title: Términos Oferta
+    Message: Ofertas válidas hasta
+    agotar stock. No acumulable
+    con otras promociones
+    Font: Inter, 48px
+    ```
+  </Card>
+  
+  <Card title="Event Announcement" icon="calendar">
+    ```
+    Title: Gran Inauguración
+    Message: ¡GRAN INAUGURACIÓN!
+    Este Sábado 10 AM
+    Font: Bebas, 160px
+    ```
+  </Card>
+</CardGroup>
+
+## Technical Details
+
+- Announcements are stored in browser local storage
+- Each announcement gets a unique ID
+- Font families map to CSS classes (`font-bebas`, `font-sans`, `font-serif`, `font-mono`)
+- Colors are stored as hex codes
+- Font sizes are in pixels and scale proportionally on displays
+- Search functionality filters by both title and message content

@@ -1,0 +1,284 @@
+---
+title: AI Slogan Generation
+description: Create compelling marketing slogans and get intelligent color suggestions using Google Gemini AI
+---
+
+PromoMaster Pro's AI slogan generation creates impactful, concise marketing messages tailored to your products. The system also provides intelligent color suggestions to match your product aesthetics and enhance visual appeal.
+
+## Overview
+
+Using **gemini-3-flash-preview**, PromoMaster Pro generates short, punchy marketing slogans (maximum 5 words) that capture attention and drive engagement. The same model also analyzes products to suggest vibrant, brand-appropriate color schemes.
+
+<Note>
+  Slogan generation requires a configured Google Gemini API key. See [API Setup](/ai/api-setup) for instructions.
+</Note>
+
+## Slogan Generation
+
+### How to Generate Slogans
+
+<Steps>
+  <Step title="Enter Product Details">
+    Provide the product name and a brief description in the promotion editor
+  </Step>
+  
+  <Step title="Click Generate Slogan">
+    Click the AI slogan generation button to create your marketing message
+  </Step>
+  
+  <Step title="Review the Result">
+    The AI generates a catchy slogan in Spanish, optimized for your market
+  </Step>
+  
+  <Step title="Regenerate if Needed">
+    Click again to generate alternative options until you find the perfect fit
+  </Step>
+</Steps>
+
+### Slogan Specifications
+
+- **Length**: Maximum 5 words for maximum impact
+- **Language**: Spanish (Argentinian market focus)
+- **Style**: Impactful, attention-grabbing, marketing-oriented
+- **Fallback**: "¡La mejor oferta para vos!" if generation fails
+
+### Technical Implementation
+
+<CodeGroup>
+
+```typescript services/geminiService.ts
+export const generateSlogan = async (productName: string, description: string): Promise<string> => {
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-3-flash-preview',
+      contents: `Genera un eslogan de marketing corto (máximo 5 palabras), impactante y llamativo para un producto llamado "${productName}" que se describe como: "${description}". Responde solo con el texto del eslogan.`,
+    });
+    return response.text?.trim() || "¡La mejor oferta para vos!";
+  } catch (error) {
+    console.error("Error generating slogan:", error);
+    return "¡Calidad garantizada!";
+  }
+};
+```
+
+</CodeGroup>
+
+### Usage Example
+
+```typescript
+import { generateSlogan } from './services/geminiService';
+
+const handleGenerateSlogan = async () => {
+  const productName = "Zapatillas Nike Air Max";
+  const description = "Zapatillas deportivas de alta tecnología con amortiguación superior";
+  
+  const slogan = await generateSlogan(productName, description);
+  
+  console.log(slogan); // e.g., "¡Tu mejor paso adelante!"
+  setPromotionSlogan(slogan);
+};
+```
+
+## Color Suggestion Feature
+
+### How It Works
+
+The AI analyzes your product (and optionally its image) to suggest a vibrant HEX color code that perfectly complements your product's aesthetics for premium promotional materials.
+
+<Steps>
+  <Step title="Product Analysis">
+    The AI analyzes the product name and optional image data
+  </Step>
+  
+  <Step title="Color Generation">
+    AI suggests a vibrant HEX color that matches the product's aesthetic
+  </Step>
+  
+  <Step title="Validation">
+    The system validates the HEX code format
+  </Step>
+  
+  <Step title="Fallback">
+    Returns #4f46e5 (indigo) if generation fails or validation fails
+  </Step>
+</Steps>
+
+### Technical Implementation
+
+<CodeGroup>
+
+```typescript services/geminiService.ts
+export const suggestProductColor = async (productName: string, imageData?: string): Promise<string> => {
+  try {
+    const parts: any[] = [{ text: `Analiza este producto: "${productName}". Sugiere un único código de color HEX (ej. #FF5733) que sea vibrante y combine perfectamente con la estética del producto para una propaganda premium. Responde ÚNICAMENTE con el código HEX.` }];
+    
+    if (imageData && imageData.startsWith('data:')) {
+      const [mime, data] = imageData.split(';base64,');
+      parts.push({
+        inlineData: {
+          mimeType: mime.split(':')[1],
+          data: data
+        }
+      });
+    }
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-3-flash-preview',
+      contents: { parts },
+    });
+    
+    const hex = response.text?.trim().match(/#[0-9A-Fa-f]{6}/)?.[0];
+    return hex || "#4f46e5";
+  } catch (error) {
+    console.error("Error suggesting color:", error);
+    return "#4f46e5";
+  }
+};
+```
+
+</CodeGroup>
+
+### Multimodal Analysis
+
+<Tip>
+  The color suggestion feature supports multimodal analysis. When you provide both product name and image data, the AI analyzes visual elements to make more accurate color recommendations.
+</Tip>
+
+**Without image**:
+```typescript
+const color = await suggestProductColor("Red Sports Car");
+// Might return #DC143C (crimson red)
+```
+
+**With image**:
+```typescript
+const imageDataUrl = "data:image/png;base64,iVBORw0KG...";
+const color = await suggestProductColor("Red Sports Car", imageDataUrl);
+// Analyzes actual car colors and suggests complementary shade
+```
+
+## Error Handling
+
+<Warning>
+  Both features include robust error handling with sensible defaults. If generation fails, users always receive a fallback message rather than an error.
+</Warning>
+
+**Slogan Fallbacks**:
+- Primary: "¡La mejor oferta para vos!"
+- On error: "¡Calidad garantizada!"
+
+**Color Fallback**:
+- Default: `#4f46e5` (professional indigo)
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Writing Product Descriptions" icon="file-lines">
+    For best slogan results, provide detailed, descriptive product information:
+    
+    ✅ **Good**: "Smartphone de última generación con cámara de 108MP, pantalla AMOLED y carga rápida"
+    
+    ❌ **Poor**: "Teléfono"
+    
+    The more context you provide, the more targeted and effective the slogan will be.
+  </Accordion>
+  
+  <Accordion title="Generating Multiple Options" icon="arrows-rotate">
+    AI generation is creative and non-deterministic. Generate multiple slogans to find the perfect fit:
+    
+    - Click generate 3-5 times
+    - Compare different angles and approaches
+    - Choose the one that best matches your brand voice
+  </Accordion>
+  
+  <Accordion title="Color Consistency" icon="palette">
+    Once you've generated a color scheme:
+    
+    - Save it for consistent branding across promotions
+    - Test it on different backgrounds and displays
+    - Consider accessibility and contrast ratios
+  </Accordion>
+  
+  <Accordion title="API Quota Management" icon="gauge">
+    Each generation uses API quota. To optimize:
+    
+    - Cache generated slogans for reuse
+    - Save color suggestions to your product database
+    - Batch generate content during low-traffic periods
+  </Accordion>
+</AccordionGroup>
+
+## Integration Example
+
+Here's a complete example integrating both features:
+
+```typescript
+import { generateSlogan, suggestProductColor } from './services/geminiService';
+
+const createPromotion = async () => {
+  const productName = "Auriculares Bluetooth Premium";
+  const description = "Auriculares inalámbricos con cancelación de ruido activa y 30 horas de batería";
+  const productImage = "data:image/jpeg;base64,..."; // Optional
+  
+  // Generate slogan
+  const slogan = await generateSlogan(productName, description);
+  console.log("Generated slogan:", slogan);
+  // e.g., "¡Sonido que te envuelve!"
+  
+  // Get color suggestion
+  const color = await suggestProductColor(productName, productImage);
+  console.log("Suggested color:", color);
+  // e.g., "#2563EB" (blue to match tech aesthetic)
+  
+  // Create promotion with AI-generated content
+  const promotion = {
+    productName,
+    description,
+    slogan,
+    brandColor: color,
+    image: productImage
+  };
+  
+  return promotion;
+};
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Slogans are too generic">
+    - Provide more detailed, specific product descriptions
+    - Include unique selling points and key features
+    - Mention target audience or use case
+    - Try generating multiple times for variety
+  </Accordion>
+  
+  <Accordion title="Wrong language in slogans">
+    The system is configured for Spanish (Argentina). If you need different languages, you'll need to modify the prompt in the source code at `services/geminiService.ts:11`.
+  </Accordion>
+  
+  <Accordion title="Color suggestions don't match expectations">
+    - Try providing image data for more accurate analysis
+    - Regenerate multiple times to see different options
+    - Verify the product name clearly describes the product
+    - Check that image data is properly formatted as a data URL
+  </Accordion>
+  
+  <Accordion title="Getting fallback values consistently">
+    - Check your API key configuration
+    - Verify you have API quota remaining
+    - Check console logs for specific error messages
+    - Test your network connection to Google APIs
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Image Generation" icon="image" href="/ai/image-generation">
+    Generate professional product images with AI
+  </Card>
+  <Card title="API Setup" icon="key" href="/ai/api-setup">
+    Configure your Google Gemini API key
+  </Card>
+</CardGroup>

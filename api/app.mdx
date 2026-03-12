@@ -1,0 +1,277 @@
+---
+title: "App Component"
+description: "Main application component that manages routing, state, and CRUD operations"
+---
+
+# App Component
+
+The root component of PromoMaster Pro that manages the application state, navigation, and provides CRUD operations for stores, products, and announcements.
+
+## Overview
+
+The `App` component is the main entry point that handles:
+- State management with localStorage persistence
+- Navigation between dashboard, management, and display views
+- CRUD operations for stores, products, and announcements
+- Toast notifications for user feedback
+- Display mode coordination
+
+## Component Signature
+
+```tsx
+const App: React.FC = () => { ... }
+```
+
+The App component takes no props and is the root-level component.
+
+## State Management
+
+### AppState Interface
+
+The component manages state using the `AppState` interface:
+
+<ResponseField name="stores" type="Store[]" required>
+  Array of store locations
+</ResponseField>
+
+<ResponseField name="products" type="Product[]" required>
+  Array of products in the catalog
+</ResponseField>
+
+<ResponseField name="announcements" type="Announcement[]" required>
+  Array of custom announcements
+</ResponseField>
+
+<ResponseField name="currentStoreId" type="string">
+  ID of the store currently selected for display
+</ResponseField>
+
+<ResponseField name="currentItems" type="DisplayItem[]">
+  Array of items queued for display
+</ResponseField>
+
+<ResponseField name="displayDuration" type="number">
+  Duration in seconds for each display item (default: 5)
+</ResponseField>
+
+<ResponseField name="view" type="'dashboard' | 'display' | 'management'" required>
+  Current active view in the application
+</ResponseField>
+
+### Notification Interface
+
+<ResponseField name="id" type="string" required>
+  Unique identifier for the notification
+</ResponseField>
+
+<ResponseField name="message" type="string" required>
+  Message text to display
+</ResponseField>
+
+<ResponseField name="type" type="'success' | 'info' | 'error'" required>
+  Visual style of the notification
+</ResponseField>
+
+## CRUD Operations
+
+### Store Operations
+
+#### addStore
+
+```tsx
+const addStore = (store: Omit<Store, 'id'>) => void
+```
+
+<ParamField path="store" type="Omit<Store, 'id'>" required>
+  Store data without ID (ID is auto-generated)
+</ParamField>
+
+Creates a new store with a unique ID and displays a success notification.
+
+#### updateStore
+
+```tsx
+const updateStore = (updatedStore: Store) => void
+```
+
+<ParamField path="updatedStore" type="Store" required>
+  Complete store object with updated data
+</ParamField>
+
+Updates an existing store and displays a success notification.
+
+#### deleteStore
+
+```tsx
+const deleteStore = (id: string) => void
+```
+
+<ParamField path="id" type="string" required>
+  ID of the store to delete
+</ParamField>
+
+Removes a store from the application and displays an info notification.
+
+### Product Operations
+
+#### addProduct
+
+```tsx
+const addProduct = (product: Omit<Product, 'id'>) => void
+```
+
+<ParamField path="product" type="Omit<Product, 'id'>" required>
+  Product data without ID (ID is auto-generated)
+</ParamField>
+
+Creates a new product with a unique ID and displays a success notification.
+
+#### updateProduct
+
+```tsx
+const updateProduct = (updatedProduct: Product) => void
+```
+
+<ParamField path="updatedProduct" type="Product" required>
+  Complete product object with updated data
+</ParamField>
+
+Updates an existing product and displays a success notification.
+
+#### deleteProduct
+
+```tsx
+const deleteProduct = (id: string) => void
+```
+
+<ParamField path="id" type="string" required>
+  ID of the product to delete
+</ParamField>
+
+Removes a product from the catalog and displays an info notification.
+
+### Announcement Operations
+
+#### addAnnouncement
+
+```tsx
+const addAnnouncement = (ann: Omit<Announcement, 'id'>) => void
+```
+
+<ParamField path="ann" type="Omit<Announcement, 'id'>" required>
+  Announcement data without ID (ID is auto-generated)
+</ParamField>
+
+Creates a new announcement with a unique ID and displays a success notification.
+
+#### updateAnnouncement
+
+```tsx
+const updateAnnouncement = (ann: Announcement) => void
+```
+
+<ParamField path="ann" type="Announcement" required>
+  Complete announcement object with updated data
+</ParamField>
+
+Updates an existing announcement and displays a success notification.
+
+#### deleteAnnouncement
+
+```tsx
+const deleteAnnouncement = (id: string) => void
+```
+
+<ParamField path="id" type="string" required>
+  ID of the announcement to delete
+</ParamField>
+
+Removes an announcement and displays an info notification.
+
+## Display Control
+
+### startDisplay
+
+```tsx
+const startDisplay = (
+  items: DisplayItem[], 
+  storeId: string, 
+  duration: number
+) => void
+```
+
+<ParamField path="items" type="DisplayItem[]" required>
+  Array of items to display in sequence
+</ParamField>
+
+<ParamField path="storeId" type="string" required>
+  ID of the store to display information for
+</ParamField>
+
+<ParamField path="duration" type="number" required>
+  Duration in seconds for each item
+</ParamField>
+
+Initiates the display mode with the specified items and configuration.
+
+## Notification System
+
+### addNotification
+
+```tsx
+const addNotification = (
+  message: string, 
+  type: 'success' | 'info' | 'error' = 'success'
+) => void
+```
+
+<ParamField path="message" type="string" required>
+  Message text to display in the notification
+</ParamField>
+
+<ParamField path="type" type="'success' | 'info' | 'error'">
+  Type of notification (default: 'success')
+</ParamField>
+
+Displays a toast notification that auto-dismisses after 4 seconds.
+
+## Storage
+
+The component automatically persists state to localStorage using the key `promomaster_data_v2`. State is:
+- Loaded on component mount
+- Saved whenever state changes using useEffect
+- Includes error handling for corrupted data
+
+## Example Usage
+
+```tsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+## View Routing
+
+The App component conditionally renders different views:
+
+- **dashboard**: Shows the Dashboard component for creating display sequences
+- **management**: Shows the Management component for CRUD operations
+- **display**: Shows the AdDisplay component in fullscreen mode
+
+```tsx
+{state.view === 'dashboard' && (
+  <Dashboard 
+    products={state.products}
+    announcements={state.announcements}
+    stores={state.stores}
+    onStartDisplay={startDisplay}
+    defaultDuration={state.displayDuration || 5}
+  />
+)}
+```

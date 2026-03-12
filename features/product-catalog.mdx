@@ -1,0 +1,212 @@
+---
+title: 'Product Catalog'
+description: 'Create and manage product listings with pricing, images, and promotional details'
+---
+
+## Overview
+
+The Product Catalog is the heart of PromoMaster Pro. Here you create detailed product listings that will be displayed on your digital signage screens. Each product can include pricing, images, promotional flags, and custom slogans.
+
+## Accessing Product Management
+
+<Steps>
+  <Step title="Open Management Panel">
+    Click **Gestión Total** in the left sidebar.
+  </Step>
+  <Step title="Select Products Tab">
+    The **Productos** tab should be active by default. If not, click it to view your product catalog.
+  </Step>
+</Steps>
+
+## Creating a New Product
+
+### Basic Information
+
+<Steps>
+  <Step title="Enter Product Name">
+    In the "Identificación" field, enter a clear, descriptive product name (e.g., "Asado de Tira Premium").
+  </Step>
+  
+  <Step title="Add Product Image">
+    Choose one of three image methods:
+    
+    <Tabs>
+      <Tab title="URL">
+        Paste a direct URL to an image hosted online:
+        ```
+        https://example.com/product-image.jpg
+        ```
+      </Tab>
+      <Tab title="Upload">
+        Click **Seleccionar Archivo** to upload an image from your computer. The image will be encoded and stored locally.
+      </Tab>
+      <Tab title="AI Generation">
+        Click **Generar con IA** to automatically generate a product image using AI based on the product name. (Requires Gemini API configuration)
+      </Tab>
+    </Tabs>
+  </Step>
+  
+  <Step title="Set Price and Unit">
+    - **Precio**: Enter the product price as a number (e.g., 2499 for $2,499)
+    - **Unidad**: Select the unit of measurement from the dropdown
+  </Step>
+</Steps>
+
+### Unit Types Available
+
+<CardGroup cols={3}>
+  <Card title="unidad" icon="box">
+    For individual items sold as single units
+  </Card>
+  <Card title="kg" icon="weight-scale">
+    For products sold by kilogram
+  </Card>
+  <Card title="g" icon="weight-hanging">
+    For products sold by gram
+  </Card>
+  <Card title="litro" icon="bottle-water">
+    For liquids sold by liter
+  </Card>
+  <Card title="pack" icon="boxes-stacked">
+    For multi-item packages
+  </Card>
+</CardGroup>
+
+### Promotional Details
+
+#### Adding a Slogan
+
+Create a compelling slogan to appear on your product display:
+
+1. Enter text manually in the **Slogan Publicitario** textarea
+2. Or click the **Sparkles** icon to generate an AI-powered slogan based on your product name and description
+
+<Note>
+  Slogans are short, impactful phrases that appear as quotes on the display screen (e.g., "Calidad que se siente").
+</Note>
+
+#### Setting Up Promotions
+
+<Steps>
+  <Step title="Enable Promotion Flag">
+    Check the **ES UNA OFERTA** checkbox to mark this product as a promotional item.
+  </Step>
+  
+  <Step title="Select Promotion Type">
+    Choose from three promotion types:
+    
+    - **Oferta Simple** (`general`): Standard promotion, no time restriction
+    - **Oferta del Día** (`dia`): Time-sensitive daily special
+    - **Oferta Semanal** (`semana`): Weekly promotion
+  </Step>
+</Steps>
+
+When enabled, promotional products display a prominent badge on the digital signage:
+- **¡OFERTA IMPERDIBLE!** (general)
+- **¡OFERTA DEL DÍA!** (dia)
+- **¡OFERTA DE LA SEMANA!** (semana)
+
+### Advanced Options
+
+<Accordion title="Primary Color (Theme)">
+  While not directly exposed in the form, each product has a `primaryColor` property (default: `#4f46e5` - indigo) that controls the color theme of its display screen. This can be customized in the product data structure.
+</Accordion>
+
+<Accordion title="Product Category">
+  The `category` field helps organize products and appears as a small label on product cards in the Dashboard. Enter categories like "Carnes", "Verduras", "Bebidas", etc.
+</Accordion>
+
+## Managing Your Product Catalog
+
+### Viewing Products
+
+Your products appear in a list on the right side of the screen with:
+- Product image thumbnail
+- Product name
+- Price and unit
+- Promotional badge (if applicable)
+
+### Editing a Product
+
+1. Click the **Edit** icon (pencil) next to any product
+2. The form on the left will populate with the product's data
+3. Make your changes
+4. Click **Actualizar Producto** to save
+
+<Tip>
+  The save button changes to amber when editing an existing product, making it clear you're updating rather than creating.
+</Tip>
+
+### Deleting a Product
+
+1. Click the **Delete** icon (trash can) next to the product
+2. The product will be removed immediately
+3. A notification will confirm the deletion
+
+<Warning>
+  Deleted products are removed from all playlists that include them. Make sure to update your display sequences after deleting products.
+</Warning>
+
+## Using Products in Displays
+
+Once created, products can be used in the Dashboard:
+
+1. Navigate to **Panel de Control**
+2. Browse products in the **Productos** tab
+3. Click the **+** icon to add them to your display sequence
+4. Or click the **Play** icon to launch them immediately
+
+See the [Playlist Builder](/features/playlist-builder) documentation for details on creating display sequences.
+
+## Display Appearance
+
+When a product is displayed on digital signage:
+
+- **Large product image** fills the left side
+- **Product name** appears in massive Bebas Neue font
+- **Slogan** (if set) displays as an italicized quote
+- **Price** shows in huge numbers with the unit
+- **Store address** appears in a highlighted card
+- **Promotional badge** (if enabled) overlays the image
+- **Animated ticker** scrolls store and product info at the bottom
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Use High-Quality Images">
+    - Minimum resolution: 800x800 pixels
+    - Square aspect ratio works best
+    - Clear, well-lit product photos
+    - Remove distracting backgrounds when possible
+  </Accordion>
+  
+  <Accordion title="Write Compelling Slogans">
+    - Keep it short (under 10 words)
+    - Focus on benefits, not features
+    - Use action words and emotional triggers
+    - Examples: "Freshness you can taste", "Premium quality, everyday prices"
+  </Accordion>
+  
+  <Accordion title="Price Strategically">
+    - Use prices ending in 99 for psychological pricing
+    - Ensure promotional prices are clearly lower than regular prices
+    - Keep units consistent within categories (all meats in kg, not mixed units)
+  </Accordion>
+  
+  <Accordion title="Organize by Category">
+    Consistently use category names to help manage large catalogs:
+    - Carnes (Meats)
+    - Verduras (Vegetables)
+    - Bebidas (Beverages)
+    - Lácteos (Dairy)
+    - Panadería (Bakery)
+  </Accordion>
+</AccordionGroup>
+
+## Technical Notes
+
+- All product data is stored in browser local storage
+- Image URLs are stored as-is; uploaded images are base64 encoded
+- Products are automatically assigned unique IDs
+- Search functionality filters by both name and category
+- The catalog supports unlimited products (limited only by browser storage)

@@ -1,0 +1,287 @@
+---
+title: 'Managing Stores'
+description: 'How to add, edit, delete stores and configure location-specific branding in PromoMaster Pro'
+---
+
+Manage multiple store locations and customize branding for each one in your retail network.
+
+## Understanding Stores in PromoMaster Pro
+
+Each store in PromoMaster Pro represents a physical retail location and includes:
+
+- **Store Name** (`name`): Display name shown in campaigns
+- **Address** (`address`): Physical location displayed on product slides
+- **Logo Color** (`logoColor`): Tailwind CSS color class for branding (e.g., `bg-blue-600`)
+- **Unique ID** (`id`): System-generated identifier
+
+<Note>
+PromoMaster Pro automatically creates a default store called **Sucursal Central** at *Av. Libertador 1234* with `bg-blue-600` branding.
+</Note>
+
+## Accessing Store Management
+
+<Steps>
+  <Step title="Open Management Panel">
+    Click **Gestión Total** in the left sidebar navigation.
+  </Step>
+  
+  <Step title="Select Stores Tab">
+    Click the **Sucursales** tab in the horizontal tab bar at the top.
+  </Step>
+</Steps>
+
+## Adding a New Store
+
+<Steps>
+  <Step title="Fill in Store Information">
+    In the form on the left side, enter:
+    
+    ### Nombre (Required)
+    The display name for your store location.
+    
+    **Examples:**
+    - "Downtown Branch"
+    - "Westside Market"
+    - "Airport Plaza Store"
+    - "Centro Comercial Norte"
+    
+    ### Dirección (Required)
+    The physical address that will appear on display slides.
+    
+    **Examples:**
+    - "Av. Corrientes 1234, CABA"
+    - "Shopping Mall Level 2, Unit 45"
+    - "Ruta Nacional 9 Km 87"
+    
+    <Tip>
+    Keep addresses concise. They appear in the location card on product display slides, so very long addresses may wrap awkwardly.
+    </Tip>
+  </Step>
+  
+  <Step title="Save the Store">
+    Click the **Guardar Local** button (blue button at the bottom of the form).
+    
+    You'll see a success notification: *"Local '[Store Name]' agregado"*
+  </Step>
+</Steps>
+
+<Note>
+The logo color currently defaults to `bg-indigo-600` for all stores in the form. Advanced users can modify the `logoColor` property in the source code at `App.tsx:34` to use different Tailwind color classes.
+</Note>
+
+## Editing an Existing Store
+
+<Steps>
+  <Step title="Find the Store">
+    Locate the store in the list on the right side. Each store card shows:
+    - Colored logo circle with the first letter of the store name
+    - Store name in bold
+    - Address below the name
+  </Step>
+  
+  <Step title="Click Edit Button">
+    Hover over the store card and click the **Edit** icon (pencil) that appears on the right side.
+    
+    The form on the left will populate with the current store information.
+  </Step>
+  
+  <Step title="Modify Information">
+    Update the **Nombre** and/or **Dirección** fields as needed.
+  </Step>
+  
+  <Step title="Save Changes">
+    Click **Guardar Local** to update the store.
+    
+    You'll see a confirmation: *"Local '[Store Name]' actualizado"*
+  </Step>
+</Steps>
+
+## Deleting a Store
+
+<Warning>
+Deleting a store is permanent and cannot be undone. Make sure no active campaigns are using this store location.
+</Warning>
+
+<Steps>
+  <Step title="Locate the Store">
+    Find the store you want to remove in the list.
+  </Step>
+  
+  <Step title="Click Delete Button">
+    Hover over the store card and click the **Trash** icon that appears.
+    
+    The store will be immediately removed with an info notification: *"Local eliminado"*
+  </Step>
+</Steps>
+
+## Store Branding and Display
+
+### How Store Information Appears in Campaigns
+
+When you launch a display campaign, the selected store's information is prominently featured:
+
+#### On Product Slides
+
+1. **Store Badge** (top-left area)
+   - Small colored badge with lightning bolt icon
+   - Shows store name
+   - Color matches the theme color from `primaryColor` field
+
+2. **Location Card** (bottom of content area)
+   - "UBICACIÓN" label with star icon
+   - Store address in large, bold text
+   - Interactive arrow indicator on the right
+   - Themed background color
+
+3. **Ticker Messages**
+   - Store name scrolls in the bottom ticker in uppercase
+   - Appears multiple times mixed with product information
+
+#### On Announcement Slides
+
+1. **Store Name Badge** (center-top)
+   - Large badge with megaphone icon
+   - Store name in uppercase with letter-spacing
+   - White text on semi-transparent background
+
+2. **Ticker Messages**
+   - Store name included in scrolling announcements
+   - "¡GRACIAS POR SU VISITA!" thank you message
+
+### Customizing Logo Colors
+
+The `logoColor` field uses Tailwind CSS background color utilities.
+
+**Available Options:**
+
+```
+bg-slate-600    // Professional gray
+bg-gray-600     // Neutral gray  
+bg-zinc-600     // Cool gray
+bg-red-600      // Bold red
+bg-orange-600   // Energetic orange
+bg-amber-600    // Warm amber
+bg-yellow-600   // Bright yellow
+bg-lime-600     // Fresh lime
+bg-green-600    // Natural green
+bg-emerald-600  // Elegant emerald
+bg-teal-600     // Modern teal
+bg-cyan-600     // Cool cyan
+bg-sky-600      // Sky blue
+bg-blue-600     // Classic blue (default)
+bg-indigo-600   // Deep indigo
+bg-violet-600   // Royal violet
+bg-purple-600   // Rich purple
+bg-fuchsia-600  // Vibrant fuchsia
+bg-pink-600     // Soft pink
+bg-rose-600     // Romantic rose
+```
+
+<Note>
+To change the default logo color, edit the initial state in `App.tsx:34` or modify the store form default in `Management.tsx:60`.
+</Note>
+
+## Multi-Store Workflows
+
+### Scenario: Chain with Multiple Locations
+
+If you operate multiple store locations:
+
+<Steps>
+  <Step title="Add All Locations">
+    Create a store entry for each physical location with accurate addresses.
+  </Step>
+  
+  <Step title="Create Shared Content">
+    Build a product catalog and announcements in **Gestión Total** that work across all locations.
+  </Step>
+  
+  <Step title="Select Store Per Display">
+    When launching campaigns from **Panel de Control**, use the **Local** dropdown to select which store's information to display.
+  </Step>
+</Steps>
+
+<Tip>
+**Best Practice:** Name stores descriptively to easily identify them in the dropdown (e.g., "Main Street Store", "Airport Terminal B", "Mall Location - East Wing").
+</Tip>
+
+### Scenario: Single Store, Multiple Displays
+
+If you have one location with multiple display screens:
+
+1. Create one store entry
+2. Build different playlists for different screens (e.g., entrance display vs. checkout display)
+3. Launch separate campaigns on each device, all showing the same store information
+
+## Data Persistence
+
+All store data is saved to browser localStorage under the key `promomaster_data_v2`.
+
+<Warning>
+- **Clearing browser data** will delete all stores, products, and announcements
+- **Different browsers** have separate data stores
+- **Private/Incognito mode** may not persist data between sessions
+- No cloud backup is provided - export your data regularly if needed
+</Warning>
+
+## Technical Details for Developers
+
+### Store Data Structure
+
+Stores conform to the `Store` interface defined in `types.ts:6-11`:
+
+```typescript
+export interface Store {
+  id: string;           // UUID generated by crypto.randomUUID()
+  name: string;         // Display name
+  address: string;      // Physical address
+  logoColor: string;    // Tailwind CSS class (e.g., 'bg-blue-600')
+}
+```
+
+### CRUD Operations
+
+Store management operations are handled in `App.tsx:60-72`:
+
+- **Add**: `addStore(store: Omit<Store, 'id'>)` - Auto-generates UUID
+- **Update**: `updateStore(updatedStore: Store)` - Updates by matching ID
+- **Delete**: `deleteStore(id: string)` - Removes by ID
+
+All operations trigger toast notifications and save to localStorage.
+
+### Store Selection in Campaigns
+
+When launching a display:
+
+1. Dashboard (`Dashboard.tsx:15`) maintains `selectedStore` state
+2. Store ID is passed to `onStartDisplay()` callback (`Dashboard.tsx:49`)
+3. App resolves store object from ID (`App.tsx:118`)
+4. Store data is passed to `AdDisplay` component (`App.tsx:125-130`)
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Naming Convention" icon="tag">
+    Use consistent naming: "[Location Type] - [Identifier]"
+    
+    Examples: "Store - Downtown", "Store - Westside", "Kiosk - Mall Level 2"
+  </Card>
+  
+  <Card title="Address Format" icon="location-dot">
+    Keep addresses under 50 characters for optimal display. Use abbreviations if needed ("Ave." instead of "Avenue").
+  </Card>
+  
+  <Card title="Color Coordination" icon="palette">
+    Choose logo colors that align with your brand identity and maintain consistent color schemes across related locations.
+  </Card>
+  
+  <Card title="Regular Audits" icon="clipboard-check">
+    Periodically review your store list to remove closed locations and update addresses for relocations.
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<Card title="Creating Your First Campaign" icon="play" href="/guides/creating-first-campaign">
+  Learn how to build and launch campaigns using your store data
+</Card>

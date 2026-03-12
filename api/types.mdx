@@ -1,0 +1,425 @@
+---
+title: "TypeScript Types & Interfaces"
+description: "Complete type definitions for PromoMaster Pro data structures"
+---
+
+# TypeScript Types & Interfaces
+
+Comprehensive TypeScript type definitions used throughout PromoMaster Pro.
+
+## Type Aliases
+
+### UnitType
+
+Defines measurement units for products.
+
+```typescript
+export type UnitType = 'unidad' | 'kg' | 'g' | 'litro' | 'pack';
+```
+
+<ResponseField name="unidad" type="string">
+  Individual unit/piece
+</ResponseField>
+
+<ResponseField name="kg" type="string">
+  Kilograms
+</ResponseField>
+
+<ResponseField name="g" type="string">
+  Grams
+</ResponseField>
+
+<ResponseField name="litro" type="string">
+  Liters
+</ResponseField>
+
+<ResponseField name="pack" type="string">
+  Package/bundle
+</ResponseField>
+
+### PromotionType
+
+Defines types of promotional offers.
+
+```typescript
+export type PromotionType = 'dia' | 'semana' | 'general';
+```
+
+<ResponseField name="dia" type="string">
+  Daily special offer ("Oferta del Día")
+</ResponseField>
+
+<ResponseField name="semana" type="string">
+  Weekly promotion ("Oferta de la Semana")
+</ResponseField>
+
+<ResponseField name="general" type="string">
+  General/standard promotion ("Oferta Imperdible")
+</ResponseField>
+
+### FontType
+
+Defines font family options for announcements.
+
+```typescript
+export type FontType = 'font-bebas' | 'font-sans' | 'font-serif' | 'font-mono';
+```
+
+<ResponseField name="font-bebas" type="string">
+  Bebas Neue - Bold, impactful font for headlines
+</ResponseField>
+
+<ResponseField name="font-sans" type="string">
+  Inter - Clean, modern sans-serif
+</ResponseField>
+
+<ResponseField name="font-serif" type="string">
+  Elegant serif font
+</ResponseField>
+
+<ResponseField name="font-mono" type="string">
+  Technical monospace font
+</ResponseField>
+
+## Interfaces
+
+### Store
+
+Represents a store/branch location.
+
+```typescript
+export interface Store {
+  id: string;
+  name: string;
+  address: string;
+  logoColor: string;
+}
+```
+
+<ResponseField name="id" type="string" required>
+  Unique identifier for the store
+</ResponseField>
+
+<ResponseField name="name" type="string" required>
+  Store name (e.g., "Sucursal Central")
+</ResponseField>
+
+<ResponseField name="address" type="string" required>
+  Physical address of the store
+</ResponseField>
+
+<ResponseField name="logoColor" type="string" required>
+  Tailwind CSS background color class (e.g., "bg-blue-600")
+</ResponseField>
+
+#### Example
+
+```typescript
+const store: Store = {
+  id: '1',
+  name: 'Sucursal Central',
+  address: 'Av. Libertador 1234',
+  logoColor: 'bg-blue-600'
+};
+```
+
+### Product
+
+Represents a product in the catalog.
+
+```typescript
+export interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  unit: UnitType;
+  imageUrl?: string;
+  category: string;
+  isPromotion: boolean;
+  promotionType?: PromotionType;
+  slogan?: string;
+  primaryColor?: string;
+}
+```
+
+<ResponseField name="id" type="string" required>
+  Unique identifier for the product
+</ResponseField>
+
+<ResponseField name="name" type="string" required>
+  Product name displayed in ads
+</ResponseField>
+
+<ResponseField name="description" type="string" required>
+  Product description (used for AI slogan generation)
+</ResponseField>
+
+<ResponseField name="price" type="number" required>
+  Product price (numeric value, no currency symbol)
+</ResponseField>
+
+<ResponseField name="unit" type="UnitType" required>
+  Measurement unit for the product
+</ResponseField>
+
+<ResponseField name="imageUrl" type="string">
+  URL or base64 data URL of product image. Falls back to placeholder if not provided.
+</ResponseField>
+
+<ResponseField name="category" type="string" required>
+  Product category for filtering (e.g., "Carnes", "Lácteos")
+</ResponseField>
+
+<ResponseField name="isPromotion" type="boolean" required>
+  Whether this product is currently on promotion
+</ResponseField>
+
+<ResponseField name="promotionType" type="PromotionType">
+  Type of promotion (only relevant if isPromotion is true)
+</ResponseField>
+
+<ResponseField name="slogan" type="string">
+  Marketing slogan to display in ads
+</ResponseField>
+
+<ResponseField name="primaryColor" type="string">
+  Hex color code for ad theme (e.g., "#4f46e5")
+</ResponseField>
+
+#### Example
+
+```typescript
+const product: Product = {
+  id: 'prod-123',
+  name: 'Carne Premium',
+  description: 'Corte seleccionado de alta calidad',
+  price: 2500,
+  unit: 'kg',
+  imageUrl: 'https://example.com/carne.jpg',
+  category: 'Carnes',
+  isPromotion: true,
+  promotionType: 'dia',
+  slogan: '¡Calidad que se siente!',
+  primaryColor: '#DC2626'
+};
+```
+
+### Announcement
+
+Represents a custom text announcement/message.
+
+```typescript
+export interface Announcement {
+  id: string;
+  title: string;
+  message: string;
+  fontSize: number;
+  fontFamily: FontType;
+  backgroundColor: string;
+  textColor: string;
+  textAlign: 'left' | 'center' | 'right';
+  hasAnimation: boolean;
+}
+```
+
+<ResponseField name="id" type="string" required>
+  Unique identifier for the announcement
+</ResponseField>
+
+<ResponseField name="title" type="string" required>
+  Internal title for management (not displayed in ads)
+</ResponseField>
+
+<ResponseField name="message" type="string" required>
+  Main message text to display
+</ResponseField>
+
+<ResponseField name="fontSize" type="number" required>
+  Font size in pixels (typically 20-200)
+</ResponseField>
+
+<ResponseField name="fontFamily" type="FontType" required>
+  Font family to use for the message
+</ResponseField>
+
+<ResponseField name="backgroundColor" type="string" required>
+  Hex color code for background (e.g., "#1e293b")
+</ResponseField>
+
+<ResponseField name="textColor" type="string" required>
+  Hex color code for text (e.g., "#ffffff")
+</ResponseField>
+
+<ResponseField name="textAlign" type="'left' | 'center' | 'right'" required>
+  Text alignment
+</ResponseField>
+
+<ResponseField name="hasAnimation" type="boolean" required>
+  Whether to show shine animation effect
+</ResponseField>
+
+#### Example
+
+```typescript
+const announcement: Announcement = {
+  id: 'ann-456',
+  title: 'Horario de Verano',
+  message: 'Abierto de 8am a 10pm todos los días',
+  fontSize: 64,
+  fontFamily: 'font-bebas',
+  backgroundColor: '#1e293b',
+  textColor: '#ffffff',
+  textAlign: 'center',
+  hasAnimation: true
+};
+```
+
+### DisplayItem
+
+Represents an item in the display queue/playlist.
+
+```typescript
+export interface DisplayItem {
+  type: 'product' | 'announcement';
+  id: string;
+}
+```
+
+<ResponseField name="type" type="'product' | 'announcement'" required>
+  Type of item to display
+</ResponseField>
+
+<ResponseField name="id" type="string" required>
+  ID of the product or announcement to display
+</ResponseField>
+
+#### Example
+
+```typescript
+const playlist: DisplayItem[] = [
+  { type: 'product', id: 'prod-123' },
+  { type: 'announcement', id: 'ann-456' },
+  { type: 'product', id: 'prod-789' }
+];
+```
+
+### AppState
+
+Represents the global application state.
+
+```typescript
+export interface AppState {
+  stores: Store[];
+  products: Product[];
+  announcements: Announcement[];
+  currentStoreId?: string;
+  currentItems?: DisplayItem[];
+  displayDuration?: number;
+  view: 'dashboard' | 'display' | 'management';
+}
+```
+
+<ResponseField name="stores" type="Store[]" required>
+  Array of all stores
+</ResponseField>
+
+<ResponseField name="products" type="Product[]" required>
+  Array of all products
+</ResponseField>
+
+<ResponseField name="announcements" type="Announcement[]" required>
+  Array of all announcements
+</ResponseField>
+
+<ResponseField name="currentStoreId" type="string">
+  ID of the store selected for current/next display
+</ResponseField>
+
+<ResponseField name="currentItems" type="DisplayItem[]">
+  Items currently queued for display mode
+</ResponseField>
+
+<ResponseField name="displayDuration" type="number">
+  Duration in seconds for each display item (default: 5)
+</ResponseField>
+
+<ResponseField name="view" type="'dashboard' | 'display' | 'management'" required>
+  Current active view:
+  - `dashboard`: Control panel for creating sequences
+  - `display`: Fullscreen ad display mode
+  - `management`: CRUD interface for data management
+</ResponseField>
+
+#### Example
+
+```typescript
+const appState: AppState = {
+  stores: [store1, store2],
+  products: [product1, product2, product3],
+  announcements: [announcement1],
+  currentStoreId: 'store-1',
+  currentItems: [
+    { type: 'product', id: 'prod-123' },
+    { type: 'announcement', id: 'ann-456' }
+  ],
+  displayDuration: 5,
+  view: 'dashboard'
+};
+```
+
+## Type Utilities
+
+### Omit Pattern
+
+When creating new items, use `Omit<Type, 'id'>` to exclude the ID field:
+
+```typescript
+// Adding a new product
+const addProduct = (product: Omit<Product, 'id'>) => {
+  const newProduct = { ...product, id: crypto.randomUUID() };
+  // ...
+};
+
+// Usage
+addProduct({
+  name: 'New Product',
+  description: 'Product description',
+  price: 100,
+  unit: 'unidad',
+  category: 'Category',
+  isPromotion: false
+});
+```
+
+## Type Guards
+
+To distinguish between Product and Announcement:
+
+```typescript
+function isProduct(item: Product | Announcement): item is Product {
+  return 'price' in item;
+}
+
+// Usage
+if (isProduct(item)) {
+  console.log(item.price); // TypeScript knows this is a Product
+} else {
+  console.log(item.fontSize); // TypeScript knows this is an Announcement
+}
+```
+
+## Import Statement
+
+```typescript
+import { 
+  Store, 
+  Product, 
+  Announcement, 
+  DisplayItem, 
+  AppState,
+  UnitType,
+  PromotionType,
+  FontType 
+} from './types';
+```

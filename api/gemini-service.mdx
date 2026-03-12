@@ -1,0 +1,279 @@
+---
+title: "Gemini AI Service"
+description: "AI-powered functions for generating slogans, product images, and color suggestions"
+---
+
+# Gemini AI Service
+
+The Gemini service provides AI-powered utilities for enhancing product data using Google's Gemini API.
+
+## Configuration
+
+### API Initialization
+
+```typescript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+```
+
+The service initializes the Google Gemini AI client using an API key from environment variables.
+
+## Functions
+
+### generateSlogan
+
+Generates a short, impactful marketing slogan for a product.
+
+```typescript
+export const generateSlogan = async (
+  productName: string, 
+  description: string
+) => Promise<string>
+```
+
+<ParamField path="productName" type="string" required>
+  Name of the product
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Description of the product
+</ParamField>
+
+<ResponseField name="return" type="Promise<string>">
+  Generated slogan text (max 5 words)
+  
+  **Fallback values:**
+  - Success: Generated slogan or "¡La mejor oferta para vos!"
+  - Error: "¡Calidad garantizada!"
+</ResponseField>
+
+#### Implementation Details
+
+```typescript
+const response = await ai.models.generateContent({
+  model: 'gemini-3-flash-preview',
+  contents: `Genera un eslogan de marketing corto (máximo 5 palabras), 
+             impactante y llamativo para un producto llamado "${productName}" 
+             que se describe como: "${description}". 
+             Responde solo con el texto del eslogan.`,
+});
+return response.text?.trim() || "¡La mejor oferta para vos!";
+```
+
+#### Example Usage
+
+```typescript
+const slogan = await generateSlogan(
+  "Carne Premium", 
+  "Corte seleccionado de alta calidad"
+);
+// Returns: "¡Calidad que se siente!"
+```
+
+### suggestProductColor
+
+Analyzes a product name and optional image to suggest a vibrant theme color.
+
+```typescript
+export const suggestProductColor = async (
+  productName: string, 
+  imageData?: string
+) => Promise<string>
+```
+
+<ParamField path="productName" type="string" required>
+  Name of the product to analyze
+</ParamField>
+
+<ParamField path="imageData" type="string">
+  Optional base64-encoded image data URL (format: `data:image/...;base64,...`)
+</ParamField>
+
+<ResponseField name="return" type="Promise<string>">
+  Hex color code (e.g., "#FF5733")
+  
+  **Fallback value:** "#4f46e5" (indigo)
+</ResponseField>
+
+#### Implementation Details
+
+The function creates a multimodal prompt with text and optional image:
+
+```typescript
+const parts: any[] = [{ 
+  text: `Analiza este producto: "${productName}". 
+         Sugiere un único código de color HEX que sea vibrante 
+         y combine perfectamente con la estética del producto. 
+         Responde ÚNICAMENTE con el código HEX.` 
+}];
+
+if (imageData && imageData.startsWith('data:')) {
+  const [mime, data] = imageData.split(';base64,');
+  parts.push({
+    inlineData: {
+      mimeType: mime.split(':')[1],
+      data: data
+    }
+  });
+}
+
+const response = await ai.models.generateContent({
+  model: 'gemini-3-flash-preview',
+  contents: { parts },
+});
+
+const hex = response.text?.trim().match(/#[0-9A-Fa-f]{6}/)?.[0];
+return hex || "#4f46e5";
+```
+
+#### Example Usage
+
+```typescript
+// Text-only analysis
+const color1 = await suggestProductColor("Fresh Strawberries");
+// Returns: "#FF3366"
+
+// With image
+const imageData = "data:image/jpeg;base64,/9j/4AAQ...";
+const color2 = await suggestProductColor("Fresh Strawberries", imageData);
+// Returns color that matches the image aesthetic
+```
+
+### generateProductImage
+
+Generates a professional product image using AI image generation.
+
+```typescript
+export const generateProductImage = async (
+  productName: string
+) => Promise<string | null>
+```
+
+<ParamField path="productName" type="string" required>
+  Name of the product to generate an image for
+</ParamField>
+
+<ResponseField name="return" type="Promise<string | null>">
+  Base64-encoded image data URL, or null if generation fails
+  
+  Format: `data:{mimeType};base64,{imageData}`
+</ResponseField>
+
+#### Implementation Details
+
+```typescript
+const prompt = `A professional, high-quality commercial studio photography 
+                of ${productName}. Clean background, cinematic lighting, 
+                4k resolution, hyper-realistic, professional product placement.`;
+
+const response = await ai.models.generateContent({
+  model: 'gemini-2.5-flash-image',
+  contents: {
+    parts: [{ text: prompt }]
+  },
+  config: {
+    imageConfig: {
+      aspectRatio: "1:1"
+    }
+  }
+});
+
+// Extract image data from response parts
+for (const part of response.candidates?.[0]?.content?.parts || []) {
+  if (part.inlineData) {
+    return `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+  }
+}
+return null;
+```
+
+#### Example Usage
+
+```typescript
+const imageUrl = await generateProductImage("Premium Ribeye Steak");
+
+if (imageUrl) {
+  // Use the data URL as image source
+  <img src={imageUrl} alt="Generated product image" />
+} else {
+  console.error("Image generation failed");
+}
+```
+
+## Error Handling
+
+All functions include try-catch error handling:
+
+```typescript
+try {
+  // API call
+} catch (error) {
+  console.error("Error generating [feature]:", error);
+  return fallbackValue;
+}
+```
+
+Errors are logged to console and appropriate fallback values are returned.
+
+## Models Used
+
+<ResponseField name="gemini-3-flash-preview" type="Text Generation">
+  Used for `generateSlogan` and `suggestProductColor`
+  
+  Fast model optimized for quick text generation tasks
+</ResponseField>
+
+<ResponseField name="gemini-2.5-flash-image" type="Image Generation">
+  Used for `generateProductImage`
+  
+  Specialized model for generating high-quality product images with 1:1 aspect ratio
+</ResponseField>
+
+## Environment Setup
+
+Required environment variable:
+
+```bash
+API_KEY=your_google_gemini_api_key
+```
+
+Ensure this is set in your `.env` file or deployment environment.
+
+## Usage in Management Component
+
+The service integrates with the Management component:
+
+```typescript
+import { generateSlogan, generateProductImage } from '../services/geminiService';
+
+// In Management component
+const handleGenerateSlogan = async () => {
+  setIsGeneratingSlogan(true);
+  const slogan = await generateSlogan(productForm.name, productForm.description);
+  setProductForm(prev => ({ ...prev, slogan }));
+  setIsGeneratingSlogan(false);
+};
+
+const handleGenerateImage = async () => {
+  setIsGeneratingImage(true);
+  const imageUrl = await generateProductImage(productForm.name);
+  if (imageUrl) setProductForm(prev => ({ ...prev, imageUrl }));
+  setIsGeneratingImage(false);
+};
+```
+
+## API Rate Limits
+
+Be aware of Google Gemini API rate limits:
+- Consider implementing request throttling
+- Cache results when possible
+- Handle rate limit errors gracefully
+
+## Type Safety
+
+All functions are fully typed with TypeScript:
+
+```typescript
+import { GoogleGenAI, Type } from "@google/genai";
+```

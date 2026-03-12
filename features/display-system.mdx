@@ -1,0 +1,367 @@
+---
+title: 'Display System'
+description: 'Full-screen digital signage display engine with automatic transitions'
+---
+
+## Overview
+
+The Display System is the presentation layer of PromoMaster Pro. It transforms your products and announcements into stunning, full-screen digital signage with automatic transitions, animated effects, and professional styling.
+
+When you launch a display sequence from the Dashboard, the system enters full-screen mode and cycles through your selected items with smooth transitions and dynamic visual effects.
+
+## How It Works
+
+<Steps>
+  <Step title="Launch Display">
+    From the Dashboard, configure your playlist and click **Iniciar Transmisión** (or play a single item immediately).
+  </Step>
+  
+  <Step title="Full-Screen Mode">
+    The app switches to full-screen display mode, showing your first item with a fade-in animation.
+  </Step>
+  
+  <Step title="Automatic Rotation">
+    Items automatically transition based on your configured duration (default: 5 seconds per item).
+  </Step>
+  
+  <Step title="Exit Display">
+    Click the red X button in the top-right corner to exit and return to the Dashboard.
+  </Step>
+</Steps>
+
+## Display Components
+
+### Product Displays
+
+When displaying a product, the screen shows:
+
+<CardGroup cols={2}>
+  <Card title="Product Image" icon="image">
+    - Large, high-quality product photo (32rem × 32rem on desktop)
+    - Rounded corners with border and shadow effects
+    - Soft zoom animation over 15 seconds
+    - Glowing background blur matching the theme color
+  </Card>
+  
+  <Card title="Promotional Badge" icon="tag">
+    If the product is marked as a promotion:
+    - **¡OFERTA IMPERDIBLE!** (general)
+    - **¡OFERTA DEL DÍA!** (dia)
+    - **¡OFERTA DE LA SEMANA!** (semana)
+    
+    Displayed in Bebas Neue font, rotated -3°, with pulse animation
+  </Card>
+  
+  <Card title="Product Name" icon="heading">
+    - Massive headline in Bebas Neue font
+    - 6rem size on desktop (96px)
+    - White text with drop shadow
+    - Tight line height for impact
+  </Card>
+  
+  <Card title="Slogan" icon="quote-left">
+    If a slogan is set:
+    - Displayed as an italicized quote
+    - Appears below product name
+    - Colored with theme color
+    - 3-4xl font size
+  </Card>
+  
+  <Card title="Price Display" icon="dollar-sign">
+    - Enormous price in Bebas Neue (12rem/192px)
+    - Currency symbol styled with theme color
+    - Unit of measurement in smaller text
+    - Subtitle: "Precio por [unit]"
+  </Card>
+  
+  <Card title="Store Location" icon="location-dot">
+    - Full store address in a highlighted card
+    - Star icon indicating location
+    - Chevron icon with theme color
+    - Hover effect with scale animation
+  </Card>
+</CardGroup>
+
+### Announcement Displays
+
+When displaying an announcement:
+
+<CardGroup cols={2}>
+  <Card title="Custom Message" icon="message">
+    - Your text in the selected font family
+    - Font size as configured (scaled for display)
+    - Text alignment (left, center, or right)
+    - Custom text and background colors
+  </Card>
+  
+  <Card title="Store Badge" icon="building">
+    - Store name appears at the top
+    - Megaphone icon with bounce animation
+    - All-caps, widely tracked text
+    - Translucent white background
+  </Card>
+</CardGroup>
+
+## Universal Display Elements
+
+These elements appear on both product and announcement displays:
+
+### Progress Bar
+
+<Note>
+  Only visible when displaying multiple items in a sequence.
+</Note>
+
+- Thin bar at the very top of the screen
+- Fills from 0% to 100% over the configured duration
+- Color matches the current item's theme
+- Smooth linear animation
+- Provides visual feedback on remaining time
+
+### Animated Ticker
+
+A scrolling marquee at the bottom of the screen:
+
+- **Content varies by item type:**
+  - **Products:** Product name, "CALIDAD GARANTIZADA", "DISPONIBLE AHORA", store name, promotion details, price
+  - **Announcements:** Title, "AVISO IMPORTANTE", store name, "¡GRACIAS POR SU VISITA!"
+- Infinite horizontal scroll animation (35s per cycle)
+- Bebas Neue font at 3xl size
+- Alternating text colors (white/theme color)
+- Bullet points between messages
+
+### Slide Indicators
+
+<Note>
+  Only visible when displaying 2+ items in a sequence.
+</Note>
+
+- Small circles at the bottom center
+- Current slide highlighted with theme color
+- Inactive slides shown as translucent white dots
+- Clickable for manual navigation to any item
+- Smooth width transition on active indicator
+
+### Exit Button
+
+- Red button (rose-600) in top-right corner
+- X icon with rotation effect on hover
+- Click to exit display mode and return to Dashboard
+- Always accessible during display
+
+## Visual Effects
+
+### Background Ambiance
+
+<Tabs>
+  <Tab title="Dynamic Color Blobs">
+    Two large, blurred circular gradients:
+    - Top-left: 50% viewport size
+    - Bottom-right: 35% viewport size
+    - Pulse animation with offset timing
+    - Color matches item's theme
+    - Creates atmospheric depth
+  </Tab>
+  
+  <Tab title="Shine Effect">
+    Optional on announcements (enabled by default):
+    - Subtle white overlay sweep
+    - Adds dimensionality
+    - Non-intrusive animation
+  </Tab>
+</Tabs>
+
+### Transition Animations
+
+<Steps>
+  <Step title="Fade Out">
+    Content opacity transitions to 0, scale reduces to 95% over 500ms.
+  </Step>
+  
+  <Step title="Slide Change">
+    Index updates, progress resets, new content prepares.
+  </Step>
+  
+  <Step title="Fade In">
+    New content fades in with scale animation over 800-1000ms.
+  </Step>
+</Steps>
+
+### Product-Specific Effects
+
+- **Image Zoom:** Soft scale animation from 100% to 108% over 15 seconds
+- **Premium Badge:** Black/translucent badge with "PREMIUM" text and shield icon
+- **Theme Glow:** Blurred shadow behind image matching the primary color
+
+## Theme Colors
+
+Each item has a theme color that influences the display:
+
+- **Products:** Use the `primaryColor` property (default: `#4f46e5` indigo)
+- **Announcements:** Use the `backgroundColor` property (default: `#1e293b` slate)
+
+The theme color affects:
+- Progress bar color
+- Store badge color
+- Background gradient blobs
+- Promotional badge background
+- Price currency symbol
+- Store location card accent
+- Slide indicator highlighting
+- Ticker text alternation
+
+## Duration Configuration
+
+Control how long each item displays:
+
+1. In the Dashboard, adjust the **Segundos** (seconds) input in the top-right
+2. Default: 5 seconds per item
+3. Minimum: 1 second
+4. No maximum (though 3-10 seconds is recommended)
+
+<Tip>
+  For single-item displays, duration doesn't trigger auto-advance, but it still controls the intended viewing time.
+</Tip>
+
+## Display Resolution & Responsiveness
+
+The display system is fully responsive:
+
+- **Desktop/Large Screens:** Optimized for 1920×1080 and larger
+- **Tablets:** Responsive grid adapts to portrait/landscape
+- **Mobile:** Elements scale proportionally (though PromoMaster is designed for in-store displays)
+
+Key breakpoints:
+- `md:` - Medium screens (768px+)
+- `lg:` - Large screens (1024px+)
+- `xl:` - Extra large (1280px+)
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Optimize Display Duration">
+    - **Products with lots of text:** 7-10 seconds
+    - **Simple products (image + price):** 4-5 seconds
+    - **Short announcements:** 5-6 seconds
+    - **Long announcements:** 8-12 seconds
+    
+    Test your sequence to ensure customers have enough time to read.
+  </Accordion>
+  
+  <Accordion title="Use High-Quality Assets">
+    - Product images: Minimum 1200×1200px
+    - Announcement backgrounds: High contrast
+    - Avoid pixelated or low-resolution images
+    - Test colors on actual display hardware
+  </Accordion>
+  
+  <Accordion title="Balance Product and Announcement Mix">
+    Create engaging sequences:
+    - Alternate products with announcements
+    - Don't overload with too many products in a row
+    - Use announcements to break up content
+    - Example pattern: Product → Product → Announcement → Product
+  </Accordion>
+  
+  <Accordion title="Test Before Going Live">
+    - Preview the full sequence in display mode
+    - Check timing and readability
+    - Verify all images load correctly
+    - Ensure theme colors look good on your screens
+    - Test exit button accessibility
+  </Accordion>
+  
+  <Accordion title="Consider Viewing Distance">
+    Digital signage is viewed from a distance:
+    - Prioritize large text and simple layouts
+    - Avoid clutter and small details
+    - Use high contrast for readability
+    - Bold, sans-serif fonts work best (like Bebas Neue)
+  </Accordion>
+</AccordionGroup>
+
+## Keyboard Shortcuts
+
+<Warning>
+  Manual keyboard navigation is not currently supported. Use the exit button or slide indicators for control.
+</Warning>
+
+Future enhancements may include:
+- Spacebar to pause/resume
+- Arrow keys to navigate
+- Escape to exit
+
+## Technical Details
+
+### Animation Keyframes
+
+```css
+@keyframes marquee { 
+  0% { transform: translateX(0); } 
+  100% { transform: translateX(-50%); } 
+}
+
+@keyframes softZoom { 
+  0%, 100% { transform: scale(1); } 
+  50% { transform: scale(1.08); } 
+}
+```
+
+### Font Families Used
+
+- **Bebas Neue:** Product names, prices, ticker, promotional badges
+- **Inter:** Body text, store badges, labels (default sans-serif)
+- **Custom fonts:** Via announcement font selection (Serif, Mono)
+
+### Z-Index Layering
+
+- `z-[100]`: Main display container
+- `z-[130]`: Slide indicators
+- `z-[140]`: Ticker
+- `z-[150]`: Progress bar
+- `z-[160]`: Exit button
+
+Ensures proper stacking of UI elements.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Display doesn't start">
+    - Ensure at least one item is in the playlist
+    - Verify a store is selected
+    - Check that duration is set to 1 or higher
+    - Refresh the page if state seems stuck
+  </Accordion>
+  
+  <Accordion title="Images not loading">
+    - Verify image URLs are valid and accessible
+    - Check for CORS issues with external images
+    - Try re-uploading the image
+    - Clear browser cache
+  </Accordion>
+  
+  <Accordion title="Items transition too quickly/slowly">
+    - Adjust the duration setting in the Dashboard
+    - Remember: Duration is in seconds, not milliseconds
+    - Default is 5 seconds per item
+  </Accordion>
+  
+  <Accordion title="Exit button not responding">
+    - Try clicking multiple times
+    - Check if browser is in full-screen mode (F11)
+    - Refresh the page to reset state
+  </Accordion>
+</AccordionGroup>
+
+## Extending the Display System
+
+Developers can customize the display by modifying `AdDisplay.tsx`:
+
+- Adjust animation timings and easing functions
+- Modify layout and spacing
+- Add new visual effects or overlays
+- Customize theme color logic
+- Implement additional ticker messages
+- Add support for video or animated content
+
+See the [API Reference](/api/ad-display) for technical details on the AdDisplay component.

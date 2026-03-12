@@ -1,0 +1,278 @@
+---
+title: 'Creating Your First Campaign'
+description: 'Complete end-to-end guide to setting up and launching your first digital signage campaign in PromoMaster Pro'
+---
+
+This guide walks you through creating and launching your first promotional campaign from start to finish.
+
+## Before You Start
+
+<Note>
+PromoMaster Pro comes with a default store called **Sucursal Central** at *Av. Libertador 1234*. You can use this for your first campaign or create your own store.
+</Note>
+
+## Step 1: Add Your Store (Optional)
+
+If you want to use your own store branding:
+
+<Steps>
+  <Step title="Navigate to Store Management">
+    Click **Gestión Total** in the left sidebar, then select the **Sucursales** tab at the top.
+  </Step>
+  
+  <Step title="Fill in Store Details">
+    Enter your store information:
+    - **Nombre**: Your store name (e.g., "Downtown Location")
+    - **Dirección**: Store address (e.g., "123 Main Street")
+    - **Color**: The default logo color is set to `bg-indigo-600`
+  </Step>
+  
+  <Step title="Save Your Store">
+    Click **Guardar Local** to add the store to your system.
+  </Step>
+</Steps>
+
+## Step 2: Create Your First Product
+
+<Steps>
+  <Step title="Go to Product Management">
+    In **Gestión Total**, make sure you're on the **Productos** tab.
+  </Step>
+  
+  <Step title="Enter Product Information">
+    Fill in the product form on the left:
+    
+    ### Identification
+    - **Nombre**: Product name (e.g., "Premium Ribeye Steak")
+    
+    ### Image Options
+    You have three ways to add product images:
+    
+    <Accordion title="URL Method">
+      Paste a direct link to an online image in the text field.
+    </Accordion>
+    
+    <Accordion title="Upload Method">
+      Click **Seleccionar Archivo** to upload an image from your computer. The image will be converted to base64 and stored locally.
+    </Accordion>
+    
+    <Accordion title="AI Generation">
+      Click **Generar con IA** to automatically generate a product image using Google's Gemini AI based on your product name. This requires an API key configured in `geminiService.ts`.
+    </Accordion>
+    
+    ### Pricing
+    - **Precio**: Enter the product price (numeric value)
+    - **Unidad**: Select unit type:
+      - `unidad` (Unit)
+      - `kg` (Kilogram)
+      - `g` (Grams)
+      - `litro` (Liter)
+      - `pack` (Pack)
+  </Step>
+  
+  <Step title="Add a Promotional Slogan (Optional)">
+    Enter a marketing message in the **Slogan Publicitario** field, or click the sparkle icon ✨ to generate one automatically using AI.
+    
+    <Tip>
+    AI-generated slogans are created based on your product name and description for maximum relevance.
+    </Tip>
+  </Step>
+  
+  <Step title="Mark as Promotion (Optional)">
+    Check the **ES UNA OFERTA** checkbox if this is a promotional item.
+    
+    When enabled, select the promotion type:
+    - **Oferta Simple** (`general`): Standard promotion
+    - **Oferta del Día** (`dia`): Daily special
+    - **Oferta Semanal** (`semana`): Weekly deal
+    
+    <Note>
+    Promotional items display special badges in the display view with labels like "¡OFERTA DEL DÍA!" or "¡OFERTA DE LA SEMANA!"
+    </Note>
+  </Step>
+  
+  <Step title="Create the Product">
+    Click **Crear Producto** to save. The product will appear in the list on the right side.
+  </Step>
+</Steps>
+
+<Tip>
+Create at least 3-5 products for a more dynamic campaign. You can mix regular products and promotional items.
+</Tip>
+
+## Step 3: Create Announcements (Optional)
+
+Announcements are custom text-based slides for store information, hours, or special messages.
+
+<Steps>
+  <Step title="Switch to Announcements Tab">
+    In **Gestión Total**, click the **Avisos Libres** tab.
+  </Step>
+  
+  <Step title="Configure Your Announcement">
+    Fill in the announcement form:
+    
+    - **Título Interno**: Internal reference name (e.g., "Summer Hours")
+    - **Mensaje Publicitario**: The actual message that will display on screen
+    - **Tipografía**: Choose font style:
+      - `font-bebas`: Bold, impactful (Bebas Neue)
+      - `font-sans`: Clean, modern (Inter)
+      - `font-serif`: Elegant, traditional
+      - `font-mono`: Technical, monospace
+    - **Tamaño Letra**: Font size slider (20-200px)
+    - **Alineación**: Text alignment (left, center, right)
+    - **Fondo**: Background color picker
+    - **Letra**: Text color picker
+  </Step>
+  
+  <Step title="Preview in Real-Time">
+    Watch the preview panel on the right update as you make changes. The preview shows exactly how your announcement will appear on the display.
+  </Step>
+  
+  <Step title="Save the Announcement">
+    Click **Guardar Aviso** to add it to your content library.
+  </Step>
+</Steps>
+
+## Step 4: Build Your Playlist
+
+Now combine products and announcements into a sequence.
+
+<Steps>
+  <Step title="Go to Dashboard">
+    Click **Panel de Control** in the left sidebar.
+  </Step>
+  
+  <Step title="Set Display Duration">
+    In the top-right corner, adjust the **Segundos** field to set how many seconds each item displays (default: 5 seconds).
+    
+    <Tip>
+    For products with detailed information, use 7-10 seconds. For simple announcements, 5 seconds works well.
+    </Tip>
+  </Step>
+  
+  <Step title="Select Your Store">
+    Choose which store location to display from the **Local** dropdown.
+  </Step>
+  
+  <Step title="Add Items to Sequence">
+    You have several options:
+    
+    ### Option A: Add Individual Items
+    1. Browse the **Productos** or **Avisos Libres** tabs
+    2. Click the **+** button on any item to add it to your sequence
+    
+    ### Option B: Quick Launch Single Item
+    Click the **Play** button (▶) that appears when you hover over any product or announcement card to launch it immediately.
+    
+    ### Option C: Add Everything
+    Click **Añadir Todo a Secuencia** to add all products and announcements at once.
+  </Step>
+  
+  <Step title="Organize Your Sequence">
+    Click the **Mi Secuencia** tab to view and arrange your playlist:
+    
+    - Use **↑** and **↓** arrows to reorder items
+    - Click **X** to remove items
+    - Click **Vaciar** to clear the entire sequence
+    
+    <Tip>
+    Alternate between products and announcements for better viewer engagement. Example order:
+    1. Promotional product
+    2. Store hours announcement
+    3. Regular product
+    4. Special offer product
+    5. Thank you message
+    </Tip>
+  </Step>
+</Steps>
+
+## Step 5: Launch Your Campaign
+
+<Steps>
+  <Step title="Review Your Sequence">
+    In the **Mi Secuencia** tab, verify:
+    - All items are in the desired order
+    - Duration is set correctly
+    - Correct store is selected
+  </Step>
+  
+  <Step title="Start Transmission">
+    Click the **Iniciar Transmisión** button (blue button with monitor icon).
+  </Step>
+  
+  <Step title="View Your Display">
+    The screen switches to full-screen display mode showing:
+    - Animated transitions between items
+    - Progress bar at the top
+    - Scrolling ticker at the bottom
+    - Store branding and location
+    - Slide indicators at the bottom
+  </Step>
+  
+  <Step title="Exit Display Mode">
+    Click the red **X** button in the top-right corner to return to the dashboard.
+  </Step>
+</Steps>
+
+## Understanding the Display View
+
+### For Product Slides
+
+Product displays include:
+- **Large product image** with subtle zoom animation
+- **Product name** in large Bebas Neue font
+- **Slogan** (if configured) in italic style
+- **Price** in massive typography with unit
+- **Store location** card at the bottom
+- **Promotion badge** (if item is marked as promotion)
+- **Premium quality badge**
+- **Animated ticker** showing product name, store, and promotional messages
+
+### For Announcement Slides
+
+Announcement displays include:
+- **Full-screen custom background** (your chosen color)
+- **Store name badge** at the top with megaphone icon
+- **Message text** in your selected font, size, and color
+- **Optional animation effects** (shine effect)
+- **Ticker** showing announcement title and store info
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Managing Stores" icon="store" href="/guides/managing-stores">
+    Learn how to add multiple locations and customize branding
+  </Card>
+  
+  <Card title="Customizing Display" icon="paintbrush" href="/guides/customizing-display">
+    Adjust colors, animations, and visual settings
+  </Card>
+  
+  <Card title="Best Practices" icon="lightbulb" href="/guides/best-practices">
+    Tips for creating effective digital signage campaigns
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Products not showing images">
+    If you used the URL method, verify the image link is publicly accessible. If using AI generation, ensure your Gemini API key is configured in `services/geminiService.ts`.
+  </Accordion>
+  
+  <Accordion title="Sequence shows as empty">
+    Make sure you've clicked the **+** button to add items to the playlist. Simply creating products doesn't automatically add them to sequences.
+  </Accordion>
+  
+  <Accordion title="Display won't launch">
+    Verify that:
+    1. At least one item is in your sequence (Mi Secuencia tab)
+    2. A store is selected in the dropdown
+    3. Duration is set to a positive number
+  </Accordion>
+  
+  <Accordion title="Can't exit display mode">
+    Look for the red X button in the top-right corner. If it's not visible, try pressing the ESC key or refreshing the browser.
+  </Accordion>
+</AccordionGroup>

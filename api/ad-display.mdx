@@ -1,0 +1,344 @@
+---
+title: "AdDisplay Component"
+description: "Fullscreen display component for showing products and announcements with animations"
+---
+
+# AdDisplay Component
+
+The AdDisplay component renders a fullscreen, animated display of products and announcements in a carousel format, perfect for in-store digital signage.
+
+## Component Signature
+
+```tsx
+const AdDisplay: React.FC<AdDisplayProps> = (props) => { ... }
+```
+
+## Props
+
+<ParamField path="items" type="(Product | Announcement)[]" required>
+  Array of resolved items (products or announcements) to display
+</ParamField>
+
+<ParamField path="store" type="Store" required>
+  Store information to display
+</ParamField>
+
+<ParamField path="duration" type="number" required>
+  Duration in seconds to display each item
+</ParamField>
+
+<ParamField path="onExit" type="() => void" required>
+  Callback function to exit display mode
+</ParamField>
+
+## State Management
+
+<ResponseField name="currentIndex" type="number">
+  Index of the currently displayed item (default: 0)
+</ResponseField>
+
+<ResponseField name="showContent" type="boolean">
+  Controls fade-in animation of content (default: false)
+</ResponseField>
+
+<ResponseField name="progress" type="number">
+  Progress percentage (0-100) for the progress bar (default: 0)
+</ResponseField>
+
+## Computed Values
+
+### currentItem
+
+```typescript
+const currentItem = items[currentIndex];
+```
+
+The currently displayed product or announcement.
+
+### Type Detection
+
+```typescript
+const isProduct = 'price' in currentItem;
+const product = isProduct ? (currentItem as Product) : null;
+const announcement = !isProduct ? (currentItem as Announcement) : null;
+```
+
+### Theme Color
+
+```typescript
+const themeColor = product 
+  ? (product.primaryColor || '#4f46e5') 
+  : (announcement?.backgroundColor || '#1e293b');
+```
+
+Determines the primary color theme based on the current item type.
+
+## Helper Functions
+
+### getPromoLabel
+
+```tsx
+const getPromoLabel = (type?: string) => string
+```
+
+<ParamField path="type" type="string">
+  Promotion type ('dia', 'semana', 'general', or undefined)
+</ParamField>
+
+<ResponseField name="return" type="string">
+  - `type === 'dia'`: "¡OFERTA DEL DÍA!"
+  - `type === 'semana'`: "¡OFERTA DE LA SEMANA!"
+  - Otherwise: "¡OFERTA IMPERDIBLE!"
+</ResponseField>
+
+### tickerMessages
+
+```tsx
+const tickerMessages = useMemo(() => string[], [dependencies])
+```
+
+Generates an array of messages for the bottom ticker based on the current item:
+
+**For Products:**
+- Product name (uppercase)
+- "CALIDAD GARANTIZADA"
+- "DISPONIBLE AHORA"
+- Store name (uppercase)
+- If promotion: "¡OFERTA LIMITADA!" and "MEJOR PRECIO: $XX"
+- If category includes 'carne': "CALIDAD PREMIUM SELECCIONADA"
+
+**For Announcements:**
+- Announcement title (uppercase)
+- "AVISO IMPORTANTE"
+- Store name (uppercase)
+- "¡GRACIAS POR SU VISITA!"
+
+### nextSlide
+
+```tsx
+const nextSlide = useCallback(() => void, [items.length])
+```
+
+Transitions to the next item in the sequence:
+1. Fades out current content
+2. Waits 500ms
+3. Updates index (wraps to 0 after last item)
+4. Resets progress
+5. Fades in new content
+
+## Effects
+
+### Initial Fade-In
+
+```typescript
+useEffect(() => {
+  const timer = setTimeout(() => setShowContent(true), 300);
+  return () => clearTimeout(timer);
+}, []);
+```
+
+Triggers content fade-in animation 300ms after component mounts.
+
+### Auto-Advance Timer
+
+```typescript
+useEffect(() => {
+  if (items.length <= 1) return;
+  
+  const interval = 100;
+  const totalSteps = (duration * 1000) / interval;
+  
+  const timer = setInterval(() => {
+    setProgress((prev) => {
+      if (prev >= 100) {
+        nextSlide();
+        return 0;
+      }
+      return prev + (100 / totalSteps);
+    });
+  }, interval);
+  
+  return () => clearInterval(timer);
+}, [duration, items.length, nextSlide]);
+```
+
+Increments progress and auto-advances slides based on duration (only if multiple items).
+
+## UI Elements
+
+### Progress Bar
+
+Shown at top when multiple items exist:
+
+```tsx
+{items.length > 1 && (
+  <div className="absolute top-0 left-0 w-full h-1.5 bg-white/5 z-[150]">
+    <div 
+      style={{ width: `${progress}%`, backgroundColor: themeColor }}
+      className="h-full transition-all duration-100 ease-linear"
+    ></div>
+  </div>
+)}
+```
+
+### Exit Button
+
+Fixed top-right corner:
+
+```tsx
+<button onClick={onExit}>
+  <X size={24} />
+</button>
+```
+
+### Dynamic Background
+
+Animated gradient blobs using theme color:
+
+```tsx
+<div style={{ backgroundColor: themeColor }} 
+     className="absolute blur-[200px] animate-pulse" />
+```
+
+### Announcement Display
+
+Centered card with:
+- Store name badge with megaphone icon
+- Custom font family, size, color, and alignment
+- Background color from announcement data
+- Optional shine animation effect
+
+```tsx
+<div style={{ backgroundColor: `${announcement.backgroundColor}DD` }}>
+  <div 
+    className={announcement.fontFamily}
+    style={{ 
+      fontSize: `${announcement.fontSize}px`, 
+      color: announcement.textColor,
+      textAlign: announcement.textAlign
+    }}
+  >
+    {announcement.message}
+  </div>
+</div>
+```
+
+### Product Display
+
+Two-column layout:
+
+**Left Column (Image):**
+- Large product image with soft zoom animation
+- Promotion badge overlay (if applicable)
+- Premium quality badge
+- Glowing background effect
+
+**Right Column (Details):**
+- Store name badge
+- Large product name (Bebas Neue font)
+- Product slogan in italic
+- Massive price display with currency symbol
+- Unit type
+- Store address card with directional icon
+
+```tsx
+<h1 className="text-7xl md:text-7xl xl:text-[6rem] font-bebas">
+  {product.name}
+</h1>
+
+<div className="text-[10rem] xl:text-[12rem] font-bebas">
+  <span style={{ color: themeColor }}>$</span>
+  {product.price.toLocaleString()}
+</div>
+```
+
+### Bottom Ticker
+
+Infinite scrolling marquee with generated messages:
+
+```tsx
+<div className="animate-marquee space-x-20">
+  {[...Array(6)].map((_, i) => (
+    tickerMessages.map((msg, idx) => (
+      <span style={{ color: idx % 2 !== 0 ? themeColor : undefined }}>
+        {msg}
+      </span>
+    ))
+  ))}
+</div>
+```
+
+### Slide Indicators
+
+Clickable dots for manual navigation (shown if multiple items):
+
+```tsx
+{items.length > 1 && (
+  <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-3">
+    {items.map((_, i) => (
+      <div 
+        onClick={() => { setCurrentIndex(i); setProgress(0); }}
+        className={i === currentIndex ? 'w-12 bg-white' : 'w-2 bg-white/10'}
+        style={{ backgroundColor: i === currentIndex ? themeColor : undefined }}
+      />
+    ))}
+  </div>
+)}
+```
+
+## Animations
+
+Custom CSS animations defined in component:
+
+```css
+@keyframes marquee { 
+  0% { transform: translateX(0); } 
+  100% { transform: translateX(-50%); } 
+}
+
+@keyframes softZoom { 
+  0%, 100% { transform: scale(1); } 
+  50% { transform: scale(1.08); } 
+}
+
+.animate-softZoom { 
+  animation: softZoom 15s ease-in-out infinite; 
+}
+
+.animate-marquee { 
+  animation: marquee 35s linear infinite; 
+}
+```
+
+## Typography
+
+Uses custom font classes:
+- `font-bebas`: Bebas Neue for large headings and prices
+- `font-sans`, `font-serif`, `font-mono`: For announcements based on user selection
+
+## Example Usage
+
+```tsx
+import AdDisplay from './components/AdDisplay';
+
+function DisplayView() {
+  const items = [product1, product2, announcement1];
+  const store = { id: '1', name: 'Store A', address: '123 Main St' };
+  
+  return (
+    <AdDisplay
+      items={items}
+      store={store}
+      duration={5}
+      onExit={() => navigate('/dashboard')}
+    />
+  );
+}
+```
+
+## Responsive Design
+
+Adapts to different screen sizes:
+- Mobile: Stacked layout, smaller fonts
+- Desktop: Side-by-side layout, larger fonts
+- Uses Tailwind's responsive prefixes (`md:`, `xl:`)

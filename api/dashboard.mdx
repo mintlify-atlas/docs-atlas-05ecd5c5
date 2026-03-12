@@ -1,0 +1,233 @@
+---
+title: "Dashboard Component"
+description: "Interactive control panel for creating and managing display sequences"
+---
+
+# Dashboard Component
+
+The Dashboard component provides an interactive interface for browsing products and announcements, creating custom playlists, and launching display sequences.
+
+## Component Signature
+
+```tsx
+const Dashboard: React.FC<DashboardProps> = (props) => { ... }
+```
+
+## Props
+
+<ParamField path="products" type="Product[]" required>
+  Array of all available products in the catalog
+</ParamField>
+
+<ParamField path="announcements" type="Announcement[]" required>
+  Array of all available announcements
+</ParamField>
+
+<ParamField path="stores" type="Store[]" required>
+  Array of store locations to choose from
+</ParamField>
+
+<ParamField path="onStartDisplay" type="(items: DisplayItem[], storeId: string, duration: number) => void" required>
+  Callback function invoked when starting a display sequence
+</ParamField>
+
+<ParamField path="defaultDuration" type="number" required>
+  Default duration in seconds for each display item
+</ParamField>
+
+## State Management
+
+### Local State
+
+<ResponseField name="selectedStore" type="string">
+  ID of the currently selected store (defaults to first store)
+</ResponseField>
+
+<ResponseField name="searchTerm" type="string">
+  Current search query for filtering products/announcements
+</ResponseField>
+
+<ResponseField name="playlist" type="DisplayItem[]">
+  Current playlist/sequence of items to display
+</ResponseField>
+
+<ResponseField name="duration" type="number">
+  Duration in seconds for each item (initialized from defaultDuration)
+</ResponseField>
+
+<ResponseField name="activeTab" type="'products' | 'announcements' | 'playlist'">
+  Currently active tab in the dashboard
+</ResponseField>
+
+## Features
+
+### Search and Filter
+
+Products are filtered by name and category:
+
+```typescript
+const filteredProducts = products.filter(p => 
+  p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+  p.category.toLowerCase().includes(searchTerm.toLowerCase())
+);
+```
+
+Announcements are filtered by title and message:
+
+```typescript
+const filteredAnnouncements = announcements.filter(a =>
+  a.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  a.message.toLowerCase().includes(searchTerm.toLowerCase())
+);
+```
+
+### Playlist Management
+
+#### addToPlaylist
+
+```tsx
+const addToPlaylist = (item: DisplayItem) => void
+```
+
+<ParamField path="item" type="DisplayItem" required>
+  The product or announcement item to add to the playlist
+</ParamField>
+
+Adds an item to the end of the playlist.
+
+#### removeFromPlaylist
+
+```tsx
+const removeFromPlaylist = (index: number) => void
+```
+
+<ParamField path="index" type="number" required>
+  Zero-based index of the item to remove
+</ParamField>
+
+Removes an item from the playlist at the specified index.
+
+#### movePlaylistItem
+
+```tsx
+const movePlaylistItem = (index: number, direction: 'up' | 'down') => void
+```
+
+<ParamField path="index" type="number" required>
+  Zero-based index of the item to move
+</ParamField>
+
+<ParamField path="direction" type="'up' | 'down'" required>
+  Direction to move the item
+</ParamField>
+
+Reorders playlist items by swapping the item at the given index with its adjacent item.
+
+#### addAllToPlaylist
+
+```tsx
+const addAllToPlaylist = () => void
+```
+
+Adds all products followed by all announcements to the playlist and switches to the playlist tab.
+
+### Launch Functions
+
+#### handleLaunchAllMixed
+
+```tsx
+const handleLaunchAllMixed = () => void
+```
+
+Launches the entire playlist sequence if it contains items and a store is selected. Calls the `onStartDisplay` callback with the full playlist.
+
+#### handleLaunchItemNow
+
+```tsx
+const handleLaunchItemNow = (item: DisplayItem) => void
+```
+
+<ParamField path="item" type="DisplayItem" required>
+  Single item to display immediately
+</ParamField>
+
+Launches a single item display immediately, bypassing the playlist.
+
+## UI Structure
+
+### Header Section
+
+- Title and description
+- Duration input control
+- Store selector dropdown
+
+### Tab Navigation
+
+Three main tabs:
+1. **Productos** - Browse and add products
+2. **Avisos Libres** - Browse and add announcements
+3. **Mi Secuencia** - View and manage playlist with item count badge
+
+### Products Tab
+
+Displays filterable product cards with:
+- Product image with hover zoom effect
+- Product name and category
+- Price display
+- "Launch Now" button (appears on hover)
+- "Add to Playlist" button
+
+### Announcements Tab
+
+Displays announcement cards with:
+- Icon with custom background color
+- Title and message preview
+- Font family and size indicators
+- "Launch Now" and "Add to Playlist" buttons
+
+### Playlist Tab
+
+Displays ordered sequence with:
+- Item numbers and thumbnails
+- Reorder controls (up/down arrows)
+- Remove button
+- "Empty" and "Start Transmission" buttons in header
+- Empty state with "Add All" quick action
+
+## Example Usage
+
+```tsx
+import Dashboard from './components/Dashboard';
+import { Product, Store, Announcement, DisplayItem } from './types';
+
+function App() {
+  const handleStartDisplay = (
+    items: DisplayItem[], 
+    storeId: string, 
+    duration: number
+  ) => {
+    console.log('Starting display:', { items, storeId, duration });
+    // Navigate to display view
+  };
+
+  return (
+    <Dashboard
+      products={myProducts}
+      announcements={myAnnouncements}
+      stores={myStores}
+      onStartDisplay={handleStartDisplay}
+      defaultDuration={5}
+    />
+  );
+}
+```
+
+## Styling
+
+The component uses:
+- Tailwind CSS utility classes
+- Rounded corners with `rounded-[2rem]` and `rounded-[2.5rem]`
+- Hover effects with scale and shadow transitions
+- `animate-fadeIn` custom animation
+- Responsive grid layouts (1-4 columns based on screen size)
+- Glass morphism effects with backdrop blur
