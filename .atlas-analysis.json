@@ -1,0 +1,106 @@
+{
+  "projectType": "saas",
+  "projectName": "PromoMaster Pro",
+  "projectDescription": "Advanced digital signage solution for transforming screens into powerful marketing tools with AI-powered content generation",
+  "theme": "almond",
+  "primaryColor": "#4f46e5",
+  "lightColor": "#818cf8",
+  "darkColor": "#3730a3",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/store-management",
+              "features/product-catalog",
+              "features/announcements",
+              "features/display-system",
+              "features/playlist-builder"
+            ]
+          },
+          {
+            "group": "AI Integration",
+            "pages": [
+              "ai/overview",
+              "ai/image-generation",
+              "ai/slogan-generation",
+              "ai/api-setup"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/creating-first-campaign",
+              "guides/managing-stores",
+              "guides/customizing-display",
+              "guides/best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Components",
+            "pages": [
+              "api/app",
+              "api/dashboard",
+              "api/management",
+              "api/ad-display"
+            ]
+          },
+          {
+            "group": "Services",
+            "pages": [
+              "api/gemini-service"
+            ]
+          },
+          {
+            "group": "Types",
+            "pages": [
+              "api/types"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-store management with customizable branding",
+    "Product catalog with promotions and pricing",
+    "Custom announcement creator with live preview",
+    "AI-powered image generation using Google Gemini",
+    "AI-powered slogan generation for products",
+    "Mixed media playlist builder with drag-and-drop ordering",
+    "Full-screen display mode with dynamic animations",
+    "Automatic ticker with contextual messages",
+    "Local storage persistence for offline capability",
+    "Responsive design for tablets and desktop displays"
+  ],
+  "publicApiSurface": [
+    "App (Main application component)",
+    "Dashboard (Campaign control panel)",
+    "Management (Store, product, and announcement management)",
+    "AdDisplay (Full-screen advertising display)",
+    "generateSlogan (AI slogan generation)",
+    "generateProductImage (AI image generation)",
+    "suggestProductColor (AI color suggestion)",
+    "Store interface",
+    "Product interface",
+    "Announcement interface",
+    "DisplayItem interface",
+    "AppState interface"
+  ]
+}
